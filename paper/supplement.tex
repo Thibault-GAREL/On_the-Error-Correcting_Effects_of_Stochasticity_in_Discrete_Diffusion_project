@@ -1,0 +1,35 @@
+\documentclass[10pt,a4paper]{article}
+
+\input{preamble}
+\usepackage{multirow}
+\usepackage{placeins}
+
+% Supplementary numbering: Section S1, Figure S1, Table S1
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{\vspace{-1.6em}\sffamily\bfseries\color{ink}Supplementary material\\[2pt]
+  \large\mdseries\color{soft} On the Error-Correcting Effects of Stochasticity in Discrete Diffusion}
+\author{\normalsize Thibault GAREL\quad
+  {\small ORCID \href{https://orcid.org/0009-0007-4736-7837}{0009-0007-4736-7837}}\\
+  \small Introduction to Generative Models, Institut Polytechnique de Paris}
+\date{\small January 2027}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\begin{keybox}[soft]
+\small
+This document completes the 5-page report.
+It gives every number of our experiment with its spread over the seeds (\ref{sec:s-results}), the dose study for the three noises (\ref{sec:s-dose}), the full setup (\ref{sec:s-setup}), and proof sketches of the two results we rely on (\ref{sec:s-proofs}).
+Every table and figure is generated from the MLflow runs by \texttt{tools/supplement\_results.py}, and the code is \href{https://github.com/Thibault-GAREL/On_the-Error-Correcting_Effects_of_Stochasticity_in_Discrete_Diffusion_project}{on GitHub}.
+\end{keybox}
+
+\input{sections/S1_results}
+\input{sections/S2_dose}
+\input{sections/S3_setup}
+\input{sections/S4_proofs}
+
+\end{document}

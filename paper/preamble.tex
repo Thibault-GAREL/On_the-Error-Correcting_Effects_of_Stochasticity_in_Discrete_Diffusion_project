@@ -1,0 +1,84 @@
+% Shared preamble of the report (main.tex) and of its supplement (supplement.tex).
+% --- layout --------------------------------------------------------------------------
+\usepackage[a4paper,left=1.6cm,right=1.6cm,top=1.2cm,bottom=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.2em}
+\graphicspath{{assets/}}
+
+% --- the colours of the five parts of the talk ----------------------------------------
+\definecolor{intro}{HTML}{007179}
+\definecolor{paper}{HTML}{F39100}
+\definecolor{results}{HTML}{0CA8C0}
+\definecolor{mine}{HTML}{E0359E}
+\definecolor{takeaway}{HTML}{02A02A}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{soft}{HTML}{64748B}
+\colorlet{part}{intro}
+
+\titleformat{\section}{\large\sffamily\bfseries\color{part}}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{part}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{1pt}
+\newcommand{\partof}[1]{\colorlet{part}{#1}}
+
+\captionsetup{font=small,labelfont={bf,sf},skip=3pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+% Many figures per page, so that each one stays next to its text
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+
+% A figure of the talk on the left, its caption on the right.
+% #1 file, #2 width of the figure (fraction of the text width), #3 caption, #4 label
+\newcommand{\sidefig}[4]{%
+  \begin{figure}[!htb]
+    \begin{minipage}[c]{#2\textwidth}\includegraphics[width=\linewidth]{#1}\end{minipage}\hfill
+    \begin{minipage}[c]{\dimexpr\textwidth-#2\textwidth-0.8em\relax}\caption{#3}\label{#4}\end{minipage}
+  \end{figure}}
+
+% A tinted box for the key formulas
+\newtcolorbox{keybox}[1][intro]{colback=#1!6,colframe=#1!60,boxrule=0.5pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+% The three noise cards of Figure 2, all of the same height
+\newtcolorbox{noisebox}{colback=intro!6,colframe=intro!60,boxrule=0.5pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt,equal height group=noises}
+
+% --- notation -------------------------------------------------------------------------
+% Table rows written by a script (the TeX primitive, so that \bottomrule still works after it)
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+\newcommand{\Cat}{\mathrm{Cat}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\TV}{D_{\mathrm{TV}}}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Rh}{\hat{R}}
+\newcommand{\DPF}{\mathrm{DPF}}
+

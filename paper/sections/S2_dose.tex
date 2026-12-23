@@ -1,0 +1,33 @@
+\section{The dose for the three noises}\label{sec:s-dose}
+
+The report shows the dose study for Gaussian noise only (its Figure~13).
+Figure~\ref{fig:s-dose} and Table~\ref{tab:s-dose} give it for the three noises, at 32 calls, with the dose $\nu$ from $0$ (DPF) to $4$.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\textwidth]{supp_dose}
+\caption{\textbf{The right dose, for the three noises.} Fréchet distance against the dose $\nu$ at 32 calls (log scale, band from the lowest to the highest seed). Dotted lines: DCRS with the same network. Dashed line: real digits.}
+\label{fig:s-dose}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{llccccccc}
+\toprule
+Noise & Network & $\nu=0$ (DPF) & $0.25$ & $0.5$ & $1$ ($\tau$-leaping) & $2$ & $4$ & DCRS\\
+\midrule
+\inputrows{sections/supp_rows_dose.tex}
+\bottomrule
+\end{tabular}
+\caption{\textbf{Fréchet distance against the dose}, 32 calls, mean over 3 seeds. The weak network is the copy saved after 400 training steps, the good one after 10,000. Best of each row in bold.}
+\label{tab:s-dose}
+\end{table}
+
+\textbf{Gaussian noise.} The weak network is best with the full dose $\nu=1$ ($95.0$), the good one with a quarter of it ($6.0$), and $\nu=4$ is a disaster for the good network ($550$).
+\textbf{Uniform noise.} Same trend, weaker: the weak network barely moves ($102$ to $111$), the good one gets worse as soon as $\nu$ grows ($10.1$ at $\nu=0$, $38.0$ at $\nu=4$).
+Here DCRS beats every fixed dose, for both networks.
+\textbf{Masking.} The dose changes nothing, to the last digit.
+This is what the theory predicts.
+The detailed balance term we add is $\Rh^{\mathrm{DB}}_t(x,y)=\min\big(\Rh_t(x,y),R_t(x,y)\big)$, and with masking one of the two rates is always zero: the forward chain only goes from a value to the mask, the reverse chain only from the mask to a value.
+So there is no mutual flow to add back, whatever $\nu$.
+DCRS still helps ($91.9$ and $8.8$, against $112$ and $13.5$), because its restart masks pixels again and lets the network draw them a second time.

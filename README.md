@@ -14,7 +14,7 @@
 
 ## 📝 Project Description
 
-In continuous diffusion, the trend is to remove randomness (DDIM, flow matching, rectified flows). In **discrete** diffusion a token cannot move a little, it jumps, and part of these jumps are back and forth moves that look useless. **[On the Error-Correcting Effects of Stochasticity in Discrete Diffusion](https://arxiv.org/abs/2605.26582)** (Yuan, Jeong and Aghazadeh, 2026) shows that these moves **repair the errors of the model**, and that the dose of randomness must be tuned. These notes follow the 10 minute talk I gave on the paper for the *Introduction to Generative Models* course (Institut Polytechnique de Paris), with my own test on MNIST, where the paper's sampler **DCRS** is the best or tied at every budget ([slides in PDF](presentation/GENAI%20-%20Error%20correction%20in%20discrete%20diffusion%20-%20v13.pdf), [5 page report](paper/main.pdf)).
+In continuous diffusion, the trend is to remove randomness (DDIM, flow matching, rectified flows). In **discrete** diffusion a token cannot move a little, it jumps, and part of these jumps are back and forth moves that look useless. **[On the Error-Correcting Effects of Stochasticity in Discrete Diffusion](https://arxiv.org/abs/2605.26582)** (Yuan, Jeong and Aghazadeh, 2026) shows that these moves **repair the errors of the model**, and that the dose of randomness must be tuned. These notes follow the 10 minute talk I gave on the paper for the *Introduction to Generative Models* course (Institut Polytechnique de Paris), with my own test on MNIST, where the paper's sampler **DCRS** is the best or tied at every budget ([slides in PDF](presentation/GENAI%20-%20Error%20correction%20in%20discrete%20diffusion%20-%20v14.pdf), [5 page report](paper/main.pdf)).
 
 ---
 
@@ -200,7 +200,7 @@ python experiment_train_uniform.py
 python experiment_train_masking.py
 ```
 
-Then run `experiment_compare.ipynb` with `RUN = True` (about 40 min on a T4). Here everything ran on two T4 GPUs on Kaggle with `src/kaggle/kaggle_run.py`. Logs are in `outputs/logs/`, curves in `mlflow ui`.
+Then run `experiment_compare.ipynb` with `RUN = True` (about 40 min on a T4). Here the comparisons ran on two T4 GPUs on Kaggle with `src/kaggle/kaggle_run.py`. Logs are in `outputs/logs/`, curves in `mlflow ui`, and `python tools/supplement_results.py` rebuilds the tables and figures of the supplement from MLflow.
 
 </details>
 
@@ -231,7 +231,7 @@ With the good Gaussian network at 32 calls, a fixed dose `ν = 0.25` beats DCRS 
 
 ## 📄 The report
 
-**The same story in 5 pages, with the maths, the full setup and every number ([PDF](paper/main.pdf)).**
+**The same story in 5 pages, with the maths, the setup and the numbers ([PDF](paper/main.pdf)), plus a 3 page supplement ([PDF](paper/supplement.pdf)).**
 
 <p align="center">
   <img src="assets/paper/page-1.png" alt="Page 1 of the report, title, abstract, and the introduction on where the paper sits among generative models and discrete diffusion with the notation of the course" width="80%">
@@ -245,6 +245,17 @@ With the good Gaussian network at 32 calls, a fixed dose `ν = 0.25` beats DCRS 
   <img src="assets/paper/page-3.png" alt="Page 3 of the report" width="80%">
   <img src="assets/paper/page-4.png" alt="Page 4 of the report" width="80%">
   <img src="assets/paper/page-5.png" alt="Page 5 of the report" width="80%">
+</p>
+
+</details>
+
+<details>
+<summary>📎 <b>The supplement</b> (every number with its spread over the seeds, the dose for the three noises, the full setup, proof sketches)</summary>
+
+<p align="center">
+  <img src="assets/paper/supplement-1.png" alt="Page 1 of the supplement, the Fréchet distance and the share of recognised digits for 8 to 64 calls with their spread, and the ten digits drawn by each sampler" width="80%">
+  <img src="assets/paper/supplement-2.png" alt="Page 2 of the supplement, the dose study for the three noises and the choice of the restart window" width="80%">
+  <img src="assets/paper/supplement-3.png" alt="Page 3 of the supplement, the hyperparameters, the training curves and the proof sketches of Lemma 3.1 and Theorem 3.3" width="80%">
 </p>
 
 </details>

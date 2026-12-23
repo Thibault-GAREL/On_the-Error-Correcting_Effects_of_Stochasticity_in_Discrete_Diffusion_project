@@ -1,0 +1,47 @@
+\partof{mine}
+\section{Every number, with its spread}\label{sec:s-results}
+
+Table~\ref{tab:s-distance} extends Table~1 of the report to 64 network calls and adds the standard deviation over the 3 seeds.
+DCRS stays the best sampler, or tied, in every column.
+At 64 calls the three samplers are close, and the Gaussian column is a tie ($4.8\pm0.1$ for $\tau$-leaping against $4.8\pm0.2$ for DCRS).
+With uniform noise at 64 calls, DPF falls behind $\tau$-leaping ($6.6$ against $5.9$).
+This fits the two-error picture of the report: with many calls the model error dominates, and randomness pays off.
+
+Several scores at 64 calls are below the $6.0$ of real digits.
+This is not better than real data.
+The score of real digits is the distance between 1000 training digits and the test set, so it carries the noise of a 1000-sample estimate.
+A value below 6 means ``as close to the test digits as a sample of real digits'', and the last column should be read as a tie with real data.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+Noise & Sampler & 8 calls & 16 calls & 32 calls & 64 calls\\
+\midrule
+\inputrows{sections/supp_rows_distance.tex}
+\bottomrule
+\end{tabular}
+\caption{\textbf{Fréchet distance} to real test digits (lower is better, real digits: $6.0$), mean $\pm$ standard deviation over 3 seeds, 1000 digits per seed (100 of each class). Best mean in bold. The columns 8 to 32 are Table~1 of the report.}
+\label{tab:s-distance}
+\end{table}
+
+Table~\ref{tab:s-recognised} gives a second view of the same digits: the share that the judge reads as the requested class.
+The judge recognises $99.2\%$ of real test digits.
+At 8 calls with Gaussian noise, $\tau$-leaping produces digits that are recognised only $10.0\%$ of the time, the level of a random guess, against $61.2\%$ for DCRS.
+This metric is less sensitive than the Fréchet distance: from 32 calls every sampler is above $95\%$, and DCRS is not always the best one (uniform noise, 32 calls).
+Figure~\ref{fig:s-digits} shows what these numbers look like at 16 calls.
+
+\input{sections/S1_digits}
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+Noise & Sampler & 8 calls & 16 calls & 32 calls & 64 calls\\
+\midrule
+\inputrows{sections/supp_rows_recognised.tex}
+\bottomrule
+\end{tabular}
+\caption{\textbf{Digits recognised as the requested class} (\%, higher is better), mean over 3 seeds. Best in bold. With masking, $\tau$-leaping and DPF give the same images, hence the same rows.}
+\label{tab:s-recognised}
+\end{table}

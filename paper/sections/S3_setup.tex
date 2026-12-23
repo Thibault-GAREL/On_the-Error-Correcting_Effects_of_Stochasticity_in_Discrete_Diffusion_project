@@ -1,0 +1,52 @@
+\section{The setup in full}\label{sec:s-setup}
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{ll}
+\toprule
+\multicolumn{2}{l}{\textbf{Data and noise}}\\
+Data & MNIST, $28\times28$, grey levels quantized to $K=16$ values (17 states with the mask)\\
+Rates $R$ & Gaussian: $R(i,i\pm1)=1$ \quad Uniform: $R(i,j)=1/16$ \quad Masking: $R(i,[M])=1$\\
+Noise level & $\tau_t=\tau_0(\tau_1/\tau_0)^t$, kernel $q_{t|0}=\exp(\tau_tQ)$ \quad $(\tau_0,\tau_1)=(0.02,150)$ Gaussian, $(0.003,6)$ uniform and masking\\
+\midrule
+\multicolumn{2}{l}{\textbf{Denoiser} (one per noise)}\\
+Network & U-Net of width 48 with attention, conditioned on the time and on the digit class, 1.32M parameters\\
+Training & cross-entropy on $p^\theta_{0|t}(x_0\mid x_t)$, 10,000 steps, batch 128, AdamW, learning rate $10^{-3}$ decayed to $5\cdot10^{-5}$\\
+ & EMA of the weights (0.999), seed 0, a \emph{weak} copy saved after 400 steps\\
+\midrule
+\multicolumn{2}{l}{\textbf{Samplers}}\\
+Budgets & 8, 16, 32 and 64 network calls, the final denoising and the restart steps included\\
+DCRS & one restart, 40\% of the calls inside the window, churn $\gamma=10^{-3}$, first-order steps\\
+Window & chosen among 7 windows $\times$ 2 shares (below), on a seed never used for the results\\
+\midrule
+\multicolumn{2}{l}{\textbf{Score}}\\
+Judge & CNN with 3 convolutions and 64 features, 5 epochs (AdamW, $10^{-3}$), $99.2\%$ test accuracy\\
+Distance & Fréchet distance between the judge features of 1000 generated digits (100 per class) and the 10,000 test digits\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Hyperparameters.} All of them are logged as MLflow parameters of the runs.}
+\label{tab:s-setup}
+\end{table}
+
+\textbf{Choice of the restart window.}
+For each noise, the good network draws 1000 digits at 32 calls with each of 14 candidates: the windows $[0.1,0.3]$, $[0.3,0.5]$, $[0.3,0.6]$, $[0.5,0.7]$, $[0.5,0.8]$, $[0.7,0.8]$ and $[0.7,0.9]$, each with $20\%$ or $40\%$ of the calls inside.
+The lowest Fréchet distance wins.
+The chosen windows are $[0.7,0.9]$ with $40\%$ for Gaussian noise and masking, and $[0.5,0.8]$ with $40\%$ for uniform noise.
+Only the chosen window is logged, not the score of each candidate.
+For two noises the winner sits at the edge of the grid, so a wider grid could do better.
+The paper uses one restart in $[0.7,0.8]$ on images (\href{https://arxiv.org/abs/2605.26582}{arXiv:2605.26582}).
+
+\begin{figure}[!htb]
+\begin{minipage}[c]{0.5\textwidth}\includegraphics[width=\linewidth]{supp_training}\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\caption{\textbf{Training of the three denoisers.} Validation cross-entropy against the training step (log scale), from the first evaluation at step 400, where the weak copy is saved. The levels are not comparable across noises, since each network solves a different denoising task.}
+\label{fig:s-training}
+\end{minipage}
+\end{figure}
+
+\textbf{Compute.}
+The Gaussian network was trained on a laptop GPU (GTX 1660 Ti, 1\,h\,30), the uniform and masking networks on a T4 GPU on Kaggle (16 minutes each).
+The three comparisons ran on two T4 GPUs on Kaggle, 12 to 14 minutes per noise.
+Every run writes a log (\texttt{outputs/logs/}) and its metrics to MLflow (\texttt{mlruns/}), both in the repository.
+
+\FloatBarrier
