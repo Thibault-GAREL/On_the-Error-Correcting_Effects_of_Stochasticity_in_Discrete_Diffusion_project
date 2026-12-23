@@ -1,0 +1,15 @@
+{
+  "id": "thibaultgarel/genai-discrete-diffusion",
+  "title": "genai-discrete-diffusion",
+  "code_file": "build/kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "thibaultgarel/genai-discrete-diffusion-weights"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

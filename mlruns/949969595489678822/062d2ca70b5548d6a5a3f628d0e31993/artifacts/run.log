@@ -1,0 +1,79 @@
+[23:09:07] === unet-gaussian_run-01 ===
+[23:09:07] projet   : D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project
+[23:09:07] python   : 3.10.0 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[23:09:07] git      : pas un depot git
+[23:09:07] logs     : D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project\outputs\logs\unet-gaussian_run-01\run.log
+[23:09:11] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project\mlruns (experience genai-discrete-diffusion, run 062d2ca70b5548d6a5a3f628d0e31993)
+[23:09:11] config   : noise=gaussian, steps=10000, early=400, batch=128, lr=0.001, width=48 ...
+[23:09:11]            detail complet dans config.json
+[23:09:11] --- training ---
+[23:09:12]   train   0%|          | 1/10000 ETA 1:37:30
+[23:09:53]   step    400  loss/val 0.2891
+[23:09:53]   step    400  loss/val 0.2891  (meilleur)
+[23:10:05]   step    500  loss/val 0.2839
+[23:10:05]   step    500  loss/val 0.2839  (meilleur)
+[23:10:05]   train   5%|          | 500/10000 ETA 17:07   loss/train 0.3049  grad_norm 0.1432  lr 9.942e-04  loss/val 0.2839
+[23:11:05]   step   1000  loss/val 0.2756
+[23:11:05]   step   1000  loss/val 0.2756  (meilleur)
+[23:11:05]   train  10%|#         | 1000/10000 ETA 17:01   loss/train 0.3049  grad_norm 0.0957  lr 9.768e-04  loss/val 0.2756
+[23:15:06]   step   1500  loss/val 0.2729
+[23:15:06]   step   1500  loss/val 0.2729  (meilleur)
+[23:15:06]   train  15%|##        | 1500/10000 ETA 33:30   loss/train 0.2647  grad_norm 0.0843  lr 9.482e-04  loss/val 0.2729
+[23:19:08]   step   2000  loss/val 0.2712
+[23:19:08]   step   2000  loss/val 0.2712  (meilleur)
+[23:19:08]   train  20%|##        | 2000/10000 ETA 39:47   loss/train 0.2495  grad_norm 0.0795  lr 9.093e-04  loss/val 0.2712
+[23:23:38]   step   2500  loss/val 0.2705
+[23:23:38]   step   2500  loss/val 0.2705  (meilleur)
+[23:23:38]   train  25%|##        | 2500/10000 ETA 43:20   loss/train 0.2592  grad_norm 0.0741  lr 8.609e-04  loss/val 0.2705
+[23:28:40]   step   3000  loss/val 0.2694
+[23:28:40]   step   3000  loss/val 0.2694  (meilleur)
+[23:28:40]   train  30%|###       | 3000/10000 ETA 45:28   loss/train 0.2655  grad_norm 0.0597  lr 8.042e-04  loss/val 0.2694
+[23:33:17]   step   3500  loss/val 0.2689
+[23:33:17]   step   3500  loss/val 0.2689  (meilleur)
+[23:33:17]   train  35%|####      | 3500/10000 ETA 44:45   loss/train 0.2769  grad_norm 0.0593  lr 7.406e-04  loss/val 0.2689
+[23:39:03]   step   4000  loss/val 0.2682
+[23:39:03]   step   4000  loss/val 0.2682  (meilleur)
+[23:39:03]   train  40%|####      | 4000/10000 ETA 44:48   loss/train 0.2780  grad_norm 0.0627  lr 6.718e-04  loss/val 0.2682
+[23:44:52]   step   4500  loss/val 0.2678
+[23:44:52]   step   4500  loss/val 0.2678  (meilleur)
+[23:44:52]   train  45%|####      | 4500/10000 ETA 43:36   loss/train 0.2610  grad_norm 0.0684  lr 5.993e-04  loss/val 0.2678
+[23:51:28]   step   5000  loss/val 0.2674
+[23:51:28]   step   5000  loss/val 0.2674  (meilleur)
+[23:51:28]   train  50%|#####     | 5000/10000 ETA 42:16   loss/train 0.2655  grad_norm 0.0523  lr 5.250e-04  loss/val 0.2674
+[23:57:21]   step   5500  loss/val 0.2671
+[23:57:21]   step   5500  loss/val 0.2671  (meilleur)
+[23:57:21]   train  55%|######    | 5500/10000 ETA 39:24   loss/train 0.2461  grad_norm 0.0551  lr 4.507e-04  loss/val 0.2671
+[00:04:33]   step   6000  loss/val 0.2668
+[00:04:33]   step   6000  loss/val 0.2668  (meilleur)
+[00:04:33]   train  60%|######    | 6000/10000 ETA 36:54   loss/train 0.2503  grad_norm 0.0479  lr 3.782e-04  loss/val 0.2668
+[00:10:16]   step   6500  loss/val 0.2665
+[00:10:16]   step   6500  loss/val 0.2665  (meilleur)
+[00:10:16]   train  65%|######    | 6500/10000 ETA 32:53   loss/train 0.2692  grad_norm 0.0474  lr 3.094e-04  loss/val 0.2665
+[00:16:28]   step   7000  loss/val 0.2663
+[00:16:28]   step   7000  loss/val 0.2663  (meilleur)
+[00:16:28]   train  70%|#######   | 7000/10000 ETA 28:50   loss/train 0.2579  grad_norm 0.0562  lr 2.458e-04  loss/val 0.2663
+[00:22:31]   step   7500  loss/val 0.2660
+[00:22:31]   step   7500  loss/val 0.2660  (meilleur)
+[00:22:31]   train  75%|########  | 7500/10000 ETA 24:26   loss/train 0.2711  grad_norm 0.0471  lr 1.891e-04  loss/val 0.2660
+[00:26:24]   step   8000  loss/val 0.2658
+[00:26:24]   step   8000  loss/val 0.2658  (meilleur)
+[00:26:24]   train  80%|########  | 8000/10000 ETA 19:18   loss/train 0.2929  grad_norm 0.0538  lr 1.407e-04  loss/val 0.2658
+[00:30:15]   step   8500  loss/val 0.2656
+[00:30:15]   step   8500  loss/val 0.2656  (meilleur)
+[00:30:15]   train  85%|########  | 8500/10000 ETA 14:18   loss/train 0.2564  grad_norm 0.0432  lr 1.018e-04  loss/val 0.2656
+[00:34:05]   step   9000  loss/val 0.2655
+[00:34:05]   step   9000  loss/val 0.2655  (meilleur)
+[00:34:05]   train  90%|######### | 9000/10000 ETA 09:26   loss/train 0.2575  grad_norm 0.0542  lr 7.325e-05  loss/val 0.2655
+[00:37:56]   step   9500  loss/val 0.2654
+[00:37:56]   step   9500  loss/val 0.2654  (meilleur)
+[00:37:56]   train  95%|##########| 9500/10000 ETA 04:40   loss/train 0.2400  grad_norm 0.0627  lr 5.585e-05  loss/val 0.2654
+[00:39:24]   step  10000  loss/val 0.2653
+[00:39:24]   step  10000  loss/val 0.2653  (meilleur)
+[00:39:24]   train 100%|##########| 10000/10000 ETA 00:00   loss/train 0.2628  grad_norm 0.0470  lr 5.000e-05  loss/val 0.2653
+[00:39:24]   train termine, 10000 iterations en 1:30:13
+[00:39:24] speed    : 541 ms per step
+[00:39:24] --- termine en 1:30:17 ---
+[00:39:24] meilleur : loss/val 0.2653 au step 10000
+[00:39:24] final    : loss/train 0.2628  grad_norm 0.0470  lr 5.000e-05  loss/val 0.2653
+[00:39:24] modeles  : D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project\outputs\models\unet-gaussian_run-01_date-2026-12-20
+[00:39:24] courbes  : mlflow ui (depuis D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project)

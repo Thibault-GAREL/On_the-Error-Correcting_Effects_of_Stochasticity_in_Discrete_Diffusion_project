@@ -1,0 +1,10 @@
+\begin{keybox}[soft]
+\small
+\textbf{Abstract.}
+Discrete diffusion models generate text or images by jumping between the states of a finite set.
+Part of these jumps are back and forth moves between two states that leave the marginal laws unchanged, so they look useless.
+Yuan, Jeong and Aghazadeh~\cite{yuan2026error} show that these \emph{redundant transitions} contract the errors of the sampler, and that the dose of randomness must be tuned.
+We present the setting with the notation of the course, the contraction results behind the claim, and the training-free sampler they derive, Discrete Churn and Restart Sampling (DCRS).
+We then test the claim on MNIST with 16 grey levels, three noises (uniform, Gaussian, masking) and three samplers at an equal number of network calls.
+DCRS is the best sampler, or tied, at every budget we tried (at 16 calls with Gaussian noise, a Fréchet distance of 25 against 51 for the near-deterministic sampler and 424 for the fully random one), and the best dose of randomness shrinks as the network gets better.
+\end{keybox}

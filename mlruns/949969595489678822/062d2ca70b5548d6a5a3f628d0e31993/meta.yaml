@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Ecole/travail-ECE-Annee5/Cours/2-Introduction%20to%20Generative%20models/Project/mlruns/949969595489678822/062d2ca70b5548d6a5a3f628d0e31993/artifacts
+end_time: 1797723565003
+entry_point_name: ''
+experiment_id: '949969595489678822'
+lifecycle_stage: active
+run_id: 062d2ca70b5548d6a5a3f628d0e31993
+run_name: unet-gaussian_run-01
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797718151537
+status: 3
+tags: []
+user_id: garel

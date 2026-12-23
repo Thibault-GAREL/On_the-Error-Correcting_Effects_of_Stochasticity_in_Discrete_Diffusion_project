@@ -1,0 +1,105 @@
+# .gitignore template for a new AI/ML project of Thibault GAREL.
+# THIS FILE IS THE SINGLE SOURCE. Copy it as .gitignore at the project root, never retype
+# it from memory. SKILL.md only points here and carries the warnings that go with it.
+# Principle: everything a run produces is versioned, only the raw data, the build
+# artifacts and the Claude Code session files are excluded.
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+env/
+.venv
+ENV/
+
+# IDE: .vscode/settings.json is created by thibault-ia-init but stays local
+# (it holds the local venv path), never pushed
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (keep the directory structure, exclude the files themselves)
+data/1-raw/*
+data/2-processed/*
+data/3-external/*
+!data/**/.gitkeep
+
+# Outputs and MLflow: NOTHING is excluded here.
+# outputs/models/, outputs/results/, outputs/logs/ and mlruns/ are versioned on purpose,
+# so a run stays readable and plottable from GitHub alone (RunLogger keeps the logs light).
+# Only add an exclusion here if a file crosses GitHub's 100 MB limit, e.g.:
+#   outputs/models/**/checkpoints/
+
+# Kaggle (skill thibault-kaggle): bundle, push state and download cache
+src/kaggle/build/
+
+# Environment
+.env
+.env.local
+
+# Claude Code (session-scoped, never pushed)
+# .claude/settings.json IS versioned on purpose: it carries the shared permissions.
+# Only the deferred tasks (do-it-later) and the local overrides are excluded.
+.claude/queued/
+.claude/settings.local.json
+
+# Presentation (thibault-slides): rebuilt by presentation/scripts, PowerPoint lock files
+presentation/figures/png/
+presentation/figures/icons/
+~$*.pptx
+~$*.docx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.benchmarks/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------------------
+# Project specific additions
+# ---------------------------------------------------------------------------
+
+# Report (skill thibault-paper): LaTeX build artifacts and scratch renders.
+# main.pdf, main.tex, sections/, assets/ and references.bib stay versioned.
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+paper/*.synctex.gz
+paper/*.png
+paper/.tmp/
+
+# docs/: the paper explainer is versioned. Course material (subject, guidelines,
+# form link) and the personal TODO stay on disk, never pushed.
+docs/*.docx
+docs/Final project.md
+docs/To_do.md
+
+# Old code and working prompts, kept on disk only
+archive/
+
+# Older versions of the deck (v1 to v11, 24 Mo), only the current one is pushed
+presentation/archive/

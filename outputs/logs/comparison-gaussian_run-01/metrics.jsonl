@@ -1,0 +1,78 @@
+{"step": 8, "t": 119.227, "distance/gaussian/tau-leaping/seed0": 2441.3011308774726, "recognised/gaussian/tau-leaping/seed0": 0.10100000351667404}
+{"step": 8, "t": 121.182, "distance/gaussian/tau-leaping/seed1": 2433.096800948986, "recognised/gaussian/tau-leaping/seed1": 0.10000000149011612}
+{"step": 8, "t": 123.144, "distance/gaussian/tau-leaping/seed2": 2437.7687559965043, "recognised/gaussian/tau-leaping/seed2": 0.10000000149011612}
+{"step": 16, "t": 127.007, "distance/gaussian/tau-leaping/seed0": 435.06320789877117, "recognised/gaussian/tau-leaping/seed0": 0.3580000102519989}
+{"step": 16, "t": 130.863, "distance/gaussian/tau-leaping/seed1": 417.2726557331935, "recognised/gaussian/tau-leaping/seed1": 0.3570000231266022}
+{"step": 16, "t": 134.722, "distance/gaussian/tau-leaping/seed2": 418.51299805756116, "recognised/gaussian/tau-leaping/seed2": 0.35100001096725464}
+{"step": 32, "t": 142.35, "distance/gaussian/tau-leaping/seed0": 41.43194094933127, "recognised/gaussian/tau-leaping/seed0": 0.8570000529289246}
+{"step": 32, "t": 149.964, "distance/gaussian/tau-leaping/seed1": 35.235527784712886, "recognised/gaussian/tau-leaping/seed1": 0.8680000305175781}
+{"step": 32, "t": 157.576, "distance/gaussian/tau-leaping/seed2": 35.9806043559165, "recognised/gaussian/tau-leaping/seed2": 0.8420000672340393}
+{"step": 64, "t": 172.702, "distance/gaussian/tau-leaping/seed0": 4.91223156358469, "recognised/gaussian/tau-leaping/seed0": 0.9660000205039978}
+{"step": 64, "t": 187.811, "distance/gaussian/tau-leaping/seed1": 4.8536059572914425, "recognised/gaussian/tau-leaping/seed1": 0.9670000672340393}
+{"step": 64, "t": 202.922, "distance/gaussian/tau-leaping/seed2": 4.6575432446019605, "recognised/gaussian/tau-leaping/seed2": 0.9610000252723694}
+{"step": 8, "t": 204.863, "distance/gaussian/DPF/seed0": 409.5433773964134, "recognised/gaussian/DPF/seed0": 0.48900002241134644}
+{"step": 8, "t": 206.81, "distance/gaussian/DPF/seed1": 393.64651558283634, "recognised/gaussian/DPF/seed1": 0.49000000953674316}
+{"step": 8, "t": 208.757, "distance/gaussian/DPF/seed2": 394.3760008605999, "recognised/gaussian/DPF/seed2": 0.5020000338554382}
+{"step": 16, "t": 212.595, "distance/gaussian/DPF/seed0": 54.42753450160271, "recognised/gaussian/DPF/seed0": 0.8860000371932983}
+{"step": 16, "t": 216.424, "distance/gaussian/DPF/seed1": 48.43037712196393, "recognised/gaussian/DPF/seed1": 0.893000066280365}
+{"step": 16, "t": 220.26, "distance/gaussian/DPF/seed2": 50.002195163679474, "recognised/gaussian/DPF/seed2": 0.878000020980835}
+{"step": 32, "t": 227.863, "distance/gaussian/DPF/seed0": 12.657896005438086, "recognised/gaussian/DPF/seed0": 0.9450000524520874}
+{"step": 32, "t": 235.479, "distance/gaussian/DPF/seed1": 12.319867391570797, "recognised/gaussian/DPF/seed1": 0.9480000734329224}
+{"step": 32, "t": 243.101, "distance/gaussian/DPF/seed2": 13.138956468532331, "recognised/gaussian/DPF/seed2": 0.9570000171661377}
+{"step": 64, "t": 258.278, "distance/gaussian/DPF/seed0": 5.968051280425226, "recognised/gaussian/DPF/seed0": 0.9550000429153442}
+{"step": 64, "t": 273.439, "distance/gaussian/DPF/seed1": 5.7911188707404735, "recognised/gaussian/DPF/seed1": 0.9660000205039978}
+{"step": 64, "t": 288.572, "distance/gaussian/DPF/seed2": 5.22815392034523, "recognised/gaussian/DPF/seed2": 0.9580000638961792}
+{"step": 8, "t": 290.698, "distance/gaussian/DCRS/seed0": 354.51447718515095, "recognised/gaussian/DCRS/seed0": 0.609000027179718}
+{"step": 8, "t": 292.825, "distance/gaussian/DCRS/seed1": 352.7446073142602, "recognised/gaussian/DCRS/seed1": 0.6160000562667847}
+{"step": 8, "t": 294.954, "distance/gaussian/DCRS/seed2": 350.5117715471548, "recognised/gaussian/DCRS/seed2": 0.6100000143051147}
+{"step": 16, "t": 299.109, "distance/gaussian/DCRS/seed0": 26.947798540857722, "recognised/gaussian/DCRS/seed0": 0.9450000524520874}
+{"step": 16, "t": 303.263, "distance/gaussian/DCRS/seed1": 25.461752800951555, "recognised/gaussian/DCRS/seed1": 0.9280000329017639}
+{"step": 16, "t": 307.416, "distance/gaussian/DCRS/seed2": 23.919329666074756, "recognised/gaussian/DCRS/seed2": 0.9270000457763672}
+{"step": 32, "t": 315.651, "distance/gaussian/DCRS/seed0": 7.660228455444711, "recognised/gaussian/DCRS/seed0": 0.9590000510215759}
+{"step": 32, "t": 323.904, "distance/gaussian/DCRS/seed1": 7.5730627649357345, "recognised/gaussian/DCRS/seed1": 0.9610000252723694}
+{"step": 32, "t": 332.158, "distance/gaussian/DCRS/seed2": 10.389463107008043, "recognised/gaussian/DCRS/seed2": 0.9550000429153442}
+{"step": 64, "t": 348.674, "distance/gaussian/DCRS/seed0": 4.6262975431948465, "recognised/gaussian/DCRS/seed0": 0.9730000495910645}
+{"step": 64, "t": 365.18, "distance/gaussian/DCRS/seed1": 4.994228433351221, "recognised/gaussian/DCRS/seed1": 0.9690000414848328}
+{"step": 64, "t": 381.639, "distance/gaussian/DCRS/seed2": 4.674738636484561, "recognised/gaussian/DCRS/seed2": 0.9650000333786011}
+{"step": 0, "t": 389.301, "dose/gaussian/good/seed0": 12.657896005438086}
+{"step": 0, "t": 396.97, "dose/gaussian/good/seed1": 12.319867391570797}
+{"step": 0, "t": 404.643, "dose/gaussian/good/seed2": 13.138956468532331}
+{"step": 25, "t": 412.319, "dose/gaussian/good/seed0": 5.718018183462251}
+{"step": 25, "t": 419.991, "dose/gaussian/good/seed1": 6.421754979375266}
+{"step": 25, "t": 427.693, "dose/gaussian/good/seed2": 5.835015055240829}
+{"step": 50, "t": 435.377, "dose/gaussian/good/seed0": 7.3040760838580585}
+{"step": 50, "t": 443.043, "dose/gaussian/good/seed1": 8.357474449173512}
+{"step": 50, "t": 450.716, "dose/gaussian/good/seed2": 8.094526488212095}
+{"step": 100, "t": 458.409, "dose/gaussian/good/seed0": 41.43194094933127}
+{"step": 100, "t": 466.106, "dose/gaussian/good/seed1": 35.235527784712886}
+{"step": 100, "t": 473.805, "dose/gaussian/good/seed2": 35.9806043559165}
+{"step": 200, "t": 481.508, "dose/gaussian/good/seed0": 204.063617425953}
+{"step": 200, "t": 489.231, "dose/gaussian/good/seed1": 213.28271232661436}
+{"step": 200, "t": 496.95, "dose/gaussian/good/seed2": 208.1180297415586}
+{"step": 400, "t": 504.668, "dose/gaussian/good/seed0": 551.3681503821844}
+{"step": 400, "t": 512.336, "dose/gaussian/good/seed1": 545.3494302823191}
+{"step": 400, "t": 520.01, "dose/gaussian/good/seed2": 552.7636640665876}
+{"step": 32, "t": 528.27, "dose_dcrs/gaussian/good/seed0": 7.660228455444711}
+{"step": 32, "t": 536.527, "dose_dcrs/gaussian/good/seed1": 7.5730627649357345}
+{"step": 32, "t": 544.773, "dose_dcrs/gaussian/good/seed2": 10.389463107008043}
+{"step": 0, "t": 552.419, "dose/gaussian/weak/seed0": 118.02924223801102}
+{"step": 0, "t": 560.058, "dose/gaussian/weak/seed1": 110.42917594438646}
+{"step": 0, "t": 567.711, "dose/gaussian/weak/seed2": 112.92830343797063}
+{"step": 25, "t": 575.358, "dose/gaussian/weak/seed0": 121.73476503206766}
+{"step": 25, "t": 582.996, "dose/gaussian/weak/seed1": 125.29345191884278}
+{"step": 25, "t": 590.628, "dose/gaussian/weak/seed2": 124.39223508981243}
+{"step": 50, "t": 598.279, "dose/gaussian/weak/seed0": 120.8492480024617}
+{"step": 50, "t": 605.934, "dose/gaussian/weak/seed1": 116.0810069821776}
+{"step": 50, "t": 613.589, "dose/gaussian/weak/seed2": 113.36412917142393}
+{"step": 100, "t": 621.231, "dose/gaussian/weak/seed0": 95.51731084988353}
+{"step": 100, "t": 628.907, "dose/gaussian/weak/seed1": 96.76189913844465}
+{"step": 100, "t": 636.553, "dose/gaussian/weak/seed2": 92.80235652961134}
+{"step": 200, "t": 644.217, "dose/gaussian/weak/seed0": 103.86861146180397}
+{"step": 200, "t": 651.873, "dose/gaussian/weak/seed1": 104.62443954719396}
+{"step": 200, "t": 659.512, "dose/gaussian/weak/seed2": 103.56436750753129}
+{"step": 400, "t": 667.172, "dose/gaussian/weak/seed0": 189.1168484585126}
+{"step": 400, "t": 674.843, "dose/gaussian/weak/seed1": 190.40007264335748}
+{"step": 400, "t": 682.512, "dose/gaussian/weak/seed2": 181.9012545442347}
+{"step": 32, "t": 690.767, "dose_dcrs/gaussian/weak/seed0": 109.49418553147862}
+{"step": 32, "t": 699.013, "dose_dcrs/gaussian/weak/seed1": 104.47123921681357}
+{"step": 32, "t": 707.275, "dose_dcrs/gaussian/weak/seed2": 108.14084481117013}

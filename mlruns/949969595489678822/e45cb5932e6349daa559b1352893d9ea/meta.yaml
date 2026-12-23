@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Ecole/travail-ECE-Annee5/Cours/2-Introduction%20to%20Generative%20models/Project/mlruns/949969595489678822/e45cb5932e6349daa559b1352893d9ea/artifacts
+end_time: 1797727505598
+entry_point_name: ''
+experiment_id: '949969595489678822'
+lifecycle_stage: active
+run_id: e45cb5932e6349daa559b1352893d9ea
+run_name: comparison-uniform_run-01
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797726647673
+status: 3
+tags: []
+user_id: root

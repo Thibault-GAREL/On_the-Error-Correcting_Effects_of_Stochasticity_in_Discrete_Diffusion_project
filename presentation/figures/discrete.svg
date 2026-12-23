@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 164" width="480" height="164" preserveAspectRatio="xMidYMid meet">
+  <title>A token jumps between states</title>
+  <defs></defs>
+  <rect width="480" height="164" fill="#FFFFFF"/>
+  <rect x="20" y="72" width="92" height="46" rx="10" fill="#E6F1F2" stroke="#CCE3E4" stroke-width="2"/>
+  <text x="66" y="102" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#007179" text-anchor="middle" font-weight="bold">sky</text>
+  <rect x="136" y="72" width="92" height="46" rx="10" fill="#E6F1F2" stroke="#CCE3E4" stroke-width="2"/>
+  <text x="182" y="102" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#007179" text-anchor="middle" font-weight="bold">dog</text>
+  <rect x="252" y="72" width="92" height="46" rx="10" fill="#E6F1F2" stroke="#CCE3E4" stroke-width="2"/>
+  <text x="298" y="102" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#007179" text-anchor="middle" font-weight="bold">car</text>
+  <rect x="368" y="72" width="92" height="46" rx="10" fill="#007179" stroke="#007179" stroke-width="2"/>
+  <text x="414" y="102" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="bold">cat</text>
+  <path d="M 74.0,68 C 90.0,34 152.0,34 170.0,58" fill="none" stroke="#007179" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="177,69 161,60 177,51" fill="#007179"/>
+  <path d="M 190.0,68 C 206.0,8 384.0,8 402.0,58" fill="none" stroke="#007179" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="409,69 393,60 409,51" fill="#007179"/>
+  <text x="66" y="144" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#64748B" text-anchor="middle">random token</text>
+  <text x="414" y="144" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#64748B" text-anchor="middle">data</text>
+</svg>

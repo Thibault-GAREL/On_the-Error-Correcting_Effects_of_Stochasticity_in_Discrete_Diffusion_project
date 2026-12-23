@@ -1,0 +1,12 @@
+{
+  "noise": "gaussian",
+  "steps": 10000,
+  "early": 400,
+  "batch": 128,
+  "lr": 0.001,
+  "width": 48,
+  "ema": 0.999,
+  "seed": 0,
+  "levels": 16,
+  "parameters": 1323952
+}

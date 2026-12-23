@@ -1,0 +1,23 @@
+[23:08:32] === judge_run-01 ===
+[23:08:32] projet   : D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project
+[23:08:32] python   : 3.10.0 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[23:08:32] git      : pas un depot git
+[23:08:32] logs     : D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project\outputs\logs\judge_run-01\run.log
+[23:08:46] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project\mlruns (experience genai-discrete-diffusion, run 3f85d49993c24cbd992c6e94a2c2d097)
+[23:08:46] config   : epochs=5, seed=0
+[23:08:46]            detail complet dans config.json
+[23:08:49]   step      1  loss/train 0.0367  accuracy/test 0.9820
+[23:08:49]   judge  20%|##        | 1/5 ETA 00:11   loss/train 0.0367  accuracy/test 0.9820
+[23:08:51]   step      2  loss/train 0.0942  accuracy/test 0.9852
+[23:08:51]   judge  40%|####      | 2/5 ETA 00:07   loss/train 0.0942  accuracy/test 0.9852
+[23:08:53]   step      3  loss/train 0.0192  accuracy/test 0.9883
+[23:08:53]   judge  60%|######    | 3/5 ETA 00:04   loss/train 0.0192  accuracy/test 0.9883
+[23:08:55]   step      4  loss/train 0.0188  accuracy/test 0.9923
+[23:08:55]   judge  80%|########  | 4/5 ETA 00:02   loss/train 0.0188  accuracy/test 0.9923
+[23:08:57]   step      5  loss/train 0.0232  accuracy/test 0.9920
+[23:08:57]   judge 100%|##########| 5/5 ETA 00:00   loss/train 0.0232  accuracy/test 0.9920
+[23:08:57]   judge termine, 5 iterations en 00:11
+[23:08:57] --- termine en 00:25 ---
+[23:08:57] final    : loss/train 0.0232  accuracy/test 0.9920
+[23:08:57] modeles  : D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project\outputs\models\judge_run-01_date-2026-12-19
+[23:08:57] courbes  : mlflow ui (depuis D:\Ecole\travail-ECE-Annee5\Cours\2-Introduction to Generative models\Project)

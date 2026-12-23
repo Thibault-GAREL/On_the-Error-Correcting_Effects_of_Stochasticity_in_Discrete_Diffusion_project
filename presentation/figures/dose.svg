@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1149 152" width="1149" height="152" preserveAspectRatio="xMidYMid meet">
+  <title>The right dose of randomness</title>
+  <defs></defs>
+  <rect width="1149" height="152" fill="#FFFFFF"/>
+  <rect x="60" y="62" width="1029" height="14" rx="7" fill="#E2E8F0"/>
+  <rect x="400" y="62" width="349" height="14" rx="7" fill="#02BA30"/>
+  <circle cx="67" cy="69" r="15" fill="#F39100"/>
+  <circle cx="1082" cy="69" r="15" fill="#1F77B4"/>
+  <circle cx="574" cy="69" r="19" fill="#02BA30" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="574" y="32" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#15803D" text-anchor="middle" font-weight="bold">the right dose</text>
+  <text x="50" y="112" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#B45309" text-anchor="start" font-weight="bold">Nearly deterministic (DPF)</text>
+  <text x="50" y="138" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64748B" text-anchor="start">fast, but errors pile up</text>
+  <text x="1099" y="112" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F77B4" text-anchor="end" font-weight="bold">Very random</text>
+  <text x="1099" y="138" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64748B" text-anchor="end">slow, and the model error dominates</text>
+</svg>

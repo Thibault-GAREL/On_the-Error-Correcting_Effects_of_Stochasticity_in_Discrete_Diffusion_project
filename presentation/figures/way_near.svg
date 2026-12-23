@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 130" width="420" height="130" preserveAspectRatio="xMidYMid meet">
+  <title>Back and forth between two nearby pixel values</title>
+  <defs><marker id="ah007179" markerWidth="6" markerHeight="5" refX="5.2" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#007179"/></marker></defs>
+  <rect width="420" height="130" fill="#FFFFFF"/>
+  <circle cx="60" cy="65" r="42" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+  <text x="60" y="76" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#1E293B" text-anchor="middle" font-weight="bold">127</text>
+  <circle cx="360" cy="65" r="42" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+  <text x="360" y="76" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#1E293B" text-anchor="middle" font-weight="bold">128</text>
+  <path d="M 112,50 L 306,50" fill="none" stroke="#007179" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah007179)"/>
+  <path d="M 308,82 L 114,82" fill="none" stroke="#007179" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah007179)"/>
+</svg>

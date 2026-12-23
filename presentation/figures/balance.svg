@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 461 296" width="461" height="296" preserveAspectRatio="xMidYMid meet">
+  <title>Flows between A and B</title>
+  <defs><marker id="ah1F77B4" markerWidth="6" markerHeight="5" refX="5.2" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#1F77B4"/></marker><marker id="ahF39100" markerWidth="6" markerHeight="5" refX="5.2" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#F39100"/></marker></defs>
+  <rect width="461" height="296" fill="#FFFFFF"/>
+  <rect x="0" y="4" width="461" height="132" rx="12" fill="#F8F9FA"/>
+  <text x="16" y="32" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#1F77B4" text-anchor="start" font-weight="bold">Random</text>
+  <circle cx="130" cy="76" r="27" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+  <text x="130" y="84" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#1E293B" text-anchor="middle" font-weight="bold">A</text>
+  <circle cx="370" cy="76" r="27" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+  <text x="370" y="84" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#1E293B" text-anchor="middle" font-weight="bold">B</text>
+  <path d="M 162,66 L 338,66" fill="none" stroke="#1F77B4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah1F77B4)"/>
+  <path d="M 338,88 L 162,88" fill="none" stroke="#1F77B4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah1F77B4)"/>
+  <text x="250" y="56" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F77B4" text-anchor="middle" font-weight="bold">5</text>
+  <text x="250" y="112" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F77B4" text-anchor="middle" font-weight="bold">3</text>
+  <rect x="0" y="148" width="461" height="132" rx="12" fill="#F8F9FA"/>
+  <text x="16" y="176" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#B45309" text-anchor="start" font-weight="bold">DPF</text>
+  <circle cx="130" cy="220" r="27" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+  <text x="130" y="228" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#1E293B" text-anchor="middle" font-weight="bold">A</text>
+  <circle cx="370" cy="220" r="27" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+  <text x="370" y="228" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#1E293B" text-anchor="middle" font-weight="bold">B</text>
+  <path d="M 162,220 L 338,220" fill="none" stroke="#F39100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ahF39100)"/>
+  <text x="250" y="208" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#B45309" text-anchor="middle" font-weight="bold">5 − 3 = 2</text>
+  <text x="250" y="250" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#64748B" text-anchor="middle">3 ⇄ 3 removed</text>
+</svg>

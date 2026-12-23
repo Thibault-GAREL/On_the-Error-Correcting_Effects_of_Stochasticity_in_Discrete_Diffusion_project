@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 220" width="540" height="220" preserveAspectRatio="xMidYMid meet">
+  <title>A sends 5 to B, B sends 3 back</title>
+  <defs><marker id="ah1F77B4" markerWidth="6" markerHeight="5" refX="5.2" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#1F77B4"/></marker></defs>
+  <rect width="540" height="220" fill="#FFFFFF"/>
+  <circle cx="80" cy="110" r="44" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+  <text x="80" y="121" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#1E293B" text-anchor="middle" font-weight="bold">A</text>
+  <circle cx="460" cy="110" r="44" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+  <text x="460" y="121" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#1E293B" text-anchor="middle" font-weight="bold">B</text>
+  <path d="M 134,92 L 404,92" fill="none" stroke="#1F77B4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah1F77B4)"/>
+  <path d="M 406,130 L 136,130" fill="none" stroke="#1F77B4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah1F77B4)"/>
+  <text x="270" y="70" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#1F77B4" text-anchor="middle" font-weight="bold">5</text>
+  <text x="270" y="178" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#1F77B4" text-anchor="middle" font-weight="bold">3</text>
+</svg>

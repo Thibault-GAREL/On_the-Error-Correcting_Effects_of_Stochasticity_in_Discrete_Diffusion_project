@@ -1,0 +1,79 @@
+[01:14:36] === unet-uniform_run-01 ===
+[01:14:36] projet   : /kaggle/working
+[01:14:36] python   : 3.13.16 | torch 2.11.0+cu130, cuda sur Tesla T4 (14.6 Go)
+[01:14:36] git      : pas un depot git
+[01:14:36] logs     : /kaggle/working/outputs/logs/unet-uniform_run-01/run.log
+[01:14:40] mlflow   : /kaggle/working/mlruns (experience genai-discrete-diffusion, run d8f0605ad5cf4cb0bd6a07e417fccef5)
+[01:14:40] config   : noise=uniform, steps=10000, early=400, batch=128, lr=0.001, width=48 ...
+[01:14:40]            detail complet dans config.json
+[01:14:40] --- training ---
+[01:14:50]   train   0%|          | 1/10000 ETA 28:00:05
+[01:15:23]   step    400  loss/val 0.2003
+[01:15:23]   step    400  loss/val 0.2003  (meilleur)
+[01:15:32]   step    500  loss/val 0.1951
+[01:15:32]   step    500  loss/val 0.1951  (meilleur)
+[01:15:32]   train   5%|          | 500/10000 ETA 16:28   loss/train 0.2223  grad_norm 0.1209  lr 9.942e-04  loss/val 0.1951
+[01:16:15]   step   1000  loss/val 0.1859
+[01:16:15]   step   1000  loss/val 0.1859  (meilleur)
+[01:16:15]   train  10%|#         | 1000/10000 ETA 14:12   loss/train 0.2021  grad_norm 0.1649  lr 9.768e-04  loss/val 0.1859
+[01:17:00]   step   1500  loss/val 0.1819
+[01:17:00]   step   1500  loss/val 0.1819  (meilleur)
+[01:17:00]   train  15%|##        | 1500/10000 ETA 13:12   loss/train 0.1829  grad_norm 0.0743  lr 9.482e-04  loss/val 0.1819
+[01:17:48]   step   2000  loss/val 0.1805
+[01:17:48]   step   2000  loss/val 0.1805  (meilleur)
+[01:17:48]   train  20%|##        | 2000/10000 ETA 12:32   loss/train 0.1754  grad_norm 0.0697  lr 9.093e-04  loss/val 0.1805
+[01:18:36]   step   2500  loss/val 0.1791
+[01:18:36]   step   2500  loss/val 0.1791  (meilleur)
+[01:18:36]   train  25%|##        | 2500/10000 ETA 11:48   loss/train 0.1861  grad_norm 0.1335  lr 8.609e-04  loss/val 0.1791
+[01:19:24]   step   3000  loss/val 0.1777
+[01:19:24]   step   3000  loss/val 0.1777  (meilleur)
+[01:19:24]   train  30%|###       | 3000/10000 ETA 11:03   loss/train 0.1954  grad_norm 0.0522  lr 8.042e-04  loss/val 0.1777
+[01:20:12]   step   3500  loss/val 0.1774
+[01:20:12]   step   3500  loss/val 0.1774  (meilleur)
+[01:20:12]   train  35%|####      | 3500/10000 ETA 10:17   loss/train 0.1667  grad_norm 0.0596  lr 7.406e-04  loss/val 0.1774
+[01:21:01]   step   4000  loss/val 0.1767
+[01:21:01]   step   4000  loss/val 0.1767  (meilleur)
+[01:21:01]   train  40%|####      | 4000/10000 ETA 09:31   loss/train 0.1825  grad_norm 0.0545  lr 6.718e-04  loss/val 0.1767
+[01:21:49]   step   4500  loss/val 0.1760
+[01:21:49]   step   4500  loss/val 0.1760  (meilleur)
+[01:21:49]   train  45%|####      | 4500/10000 ETA 08:45   loss/train 0.1920  grad_norm 0.0514  lr 5.993e-04  loss/val 0.1760
+[01:22:38]   step   5000  loss/val 0.1755
+[01:22:38]   step   5000  loss/val 0.1755  (meilleur)
+[01:22:38]   train  50%|#####     | 5000/10000 ETA 07:57   loss/train 0.1762  grad_norm 0.0732  lr 5.250e-04  loss/val 0.1755
+[01:23:26]   step   5500  loss/val 0.1752
+[01:23:26]   step   5500  loss/val 0.1752  (meilleur)
+[01:23:26]   train  55%|######    | 5500/10000 ETA 07:10   loss/train 0.1938  grad_norm 0.0625  lr 4.507e-04  loss/val 0.1752
+[01:24:14]   step   6000  loss/val 0.1748
+[01:24:14]   step   6000  loss/val 0.1748  (meilleur)
+[01:24:14]   train  60%|######    | 6000/10000 ETA 06:22   loss/train 0.2023  grad_norm 0.0485  lr 3.782e-04  loss/val 0.1748
+[01:25:02]   step   6500  loss/val 0.1745
+[01:25:02]   step   6500  loss/val 0.1745  (meilleur)
+[01:25:02]   train  65%|######    | 6500/10000 ETA 05:34   loss/train 0.1786  grad_norm 0.0590  lr 3.094e-04  loss/val 0.1745
+[01:25:50]   step   7000  loss/val 0.1743
+[01:25:50]   step   7000  loss/val 0.1743  (meilleur)
+[01:25:50]   train  70%|#######   | 7000/10000 ETA 04:47   loss/train 0.1538  grad_norm 0.0530  lr 2.458e-04  loss/val 0.1743
+[01:26:38]   step   7500  loss/val 0.1741
+[01:26:38]   step   7500  loss/val 0.1741  (meilleur)
+[01:26:38]   train  75%|########  | 7500/10000 ETA 03:59   loss/train 0.1802  grad_norm 0.0423  lr 1.891e-04  loss/val 0.1741
+[01:27:26]   step   8000  loss/val 0.1739
+[01:27:26]   step   8000  loss/val 0.1739  (meilleur)
+[01:27:26]   train  80%|########  | 8000/10000 ETA 03:11   loss/train 0.1749  grad_norm 0.0409  lr 1.407e-04  loss/val 0.1739
+[01:28:14]   step   8500  loss/val 0.1738
+[01:28:14]   step   8500  loss/val 0.1738  (meilleur)
+[01:28:14]   train  85%|########  | 8500/10000 ETA 02:23   loss/train 0.1763  grad_norm 0.0429  lr 1.018e-04  loss/val 0.1738
+[01:29:02]   step   9000  loss/val 0.1736
+[01:29:02]   step   9000  loss/val 0.1736  (meilleur)
+[01:29:02]   train  90%|######### | 9000/10000 ETA 01:35   loss/train 0.1663  grad_norm 0.0583  lr 7.325e-05  loss/val 0.1736
+[01:29:51]   step   9500  loss/val 0.1735
+[01:29:51]   step   9500  loss/val 0.1735  (meilleur)
+[01:29:51]   train  95%|##########| 9500/10000 ETA 00:47   loss/train 0.1592  grad_norm 0.0674  lr 5.585e-05  loss/val 0.1735
+[01:30:39]   step  10000  loss/val 0.1734
+[01:30:39]   step  10000  loss/val 0.1734  (meilleur)
+[01:30:39]   train 100%|##########| 10000/10000 ETA 00:00   loss/train 0.1603  grad_norm 0.0401  lr 5.000e-05  loss/val 0.1734
+[01:30:39]   train termine, 10000 iterations en 15:59
+[01:30:39] speed    : 96 ms per step
+[01:30:39] --- termine en 16:03 ---
+[01:30:39] meilleur : loss/val 0.1734 au step 10000
+[01:30:39] final    : loss/train 0.1603  grad_norm 0.0401  lr 5.000e-05  loss/val 0.1734
+[01:30:39] modeles  : /kaggle/working/outputs/models/unet-uniform_run-01_date-2026-12-20
+[01:30:39] courbes  : mlflow ui (depuis /kaggle/working)

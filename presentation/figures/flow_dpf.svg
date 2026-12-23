@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 220" width="540" height="220" preserveAspectRatio="xMidYMid meet">
+  <title>Only the net flow of 2 is left</title>
+  <defs><marker id="ahF39100" markerWidth="6" markerHeight="5" refX="5.2" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#F39100"/></marker></defs>
+  <rect width="540" height="220" fill="#FFFFFF"/>
+  <circle cx="80" cy="110" r="44" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+  <text x="80" y="121" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#1E293B" text-anchor="middle" font-weight="bold">A</text>
+  <circle cx="460" cy="110" r="44" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+  <text x="460" y="121" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#1E293B" text-anchor="middle" font-weight="bold">B</text>
+  <path d="M 134,110 L 404,110" fill="none" stroke="#F39100" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ahF39100)"/>
+  <text x="270" y="88" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#B45309" text-anchor="middle" font-weight="bold">2</text>
+</svg>

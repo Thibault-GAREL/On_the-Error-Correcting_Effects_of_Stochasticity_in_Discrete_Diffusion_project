@@ -1,0 +1,78 @@
+{"step": 8, "t": 138.743, "distance/masking/tau-leaping/seed0": 164.57263843238226, "recognised/masking/tau-leaping/seed0": 0.7680000066757202}
+{"step": 8, "t": 141.017, "distance/masking/tau-leaping/seed1": 158.96152572687828, "recognised/masking/tau-leaping/seed1": 0.7510000467300415}
+{"step": 8, "t": 143.287, "distance/masking/tau-leaping/seed2": 152.44954076396692, "recognised/masking/tau-leaping/seed2": 0.7760000228881836}
+{"step": 16, "t": 147.805, "distance/masking/tau-leaping/seed0": 34.89668258564664, "recognised/masking/tau-leaping/seed0": 0.9240000247955322}
+{"step": 16, "t": 152.292, "distance/masking/tau-leaping/seed1": 36.9199549330516, "recognised/masking/tau-leaping/seed1": 0.9100000262260437}
+{"step": 16, "t": 156.776, "distance/masking/tau-leaping/seed2": 37.367644925492726, "recognised/masking/tau-leaping/seed2": 0.9230000376701355}
+{"step": 32, "t": 165.732, "distance/masking/tau-leaping/seed0": 12.11454283451617, "recognised/masking/tau-leaping/seed0": 0.956000030040741}
+{"step": 32, "t": 174.738, "distance/masking/tau-leaping/seed1": 14.328746016434028, "recognised/masking/tau-leaping/seed1": 0.9510000348091125}
+{"step": 32, "t": 183.815, "distance/masking/tau-leaping/seed2": 14.073148764367097, "recognised/masking/tau-leaping/seed2": 0.9490000605583191}
+{"step": 64, "t": 201.98, "distance/masking/tau-leaping/seed0": 8.326392533608773, "recognised/masking/tau-leaping/seed0": 0.9650000333786011}
+{"step": 64, "t": 220.145, "distance/masking/tau-leaping/seed1": 8.302362836661676, "recognised/masking/tau-leaping/seed1": 0.9630000591278076}
+{"step": 64, "t": 238.225, "distance/masking/tau-leaping/seed2": 8.141384648981767, "recognised/masking/tau-leaping/seed2": 0.9440000653266907}
+{"step": 8, "t": 240.481, "distance/masking/DPF/seed0": 164.57263843238226, "recognised/masking/DPF/seed0": 0.7680000066757202}
+{"step": 8, "t": 242.734, "distance/masking/DPF/seed1": 158.96152572687828, "recognised/masking/DPF/seed1": 0.7510000467300415}
+{"step": 8, "t": 244.998, "distance/masking/DPF/seed2": 152.44954076396692, "recognised/masking/DPF/seed2": 0.7760000228881836}
+{"step": 16, "t": 249.518, "distance/masking/DPF/seed0": 34.89668258564664, "recognised/masking/DPF/seed0": 0.9240000247955322}
+{"step": 16, "t": 254.04, "distance/masking/DPF/seed1": 36.9199549330516, "recognised/masking/DPF/seed1": 0.9100000262260437}
+{"step": 16, "t": 258.576, "distance/masking/DPF/seed2": 37.367644925492726, "recognised/masking/DPF/seed2": 0.9230000376701355}
+{"step": 32, "t": 267.623, "distance/masking/DPF/seed0": 12.11454283451617, "recognised/masking/DPF/seed0": 0.956000030040741}
+{"step": 32, "t": 276.68, "distance/masking/DPF/seed1": 14.328746016434028, "recognised/masking/DPF/seed1": 0.9510000348091125}
+{"step": 32, "t": 285.744, "distance/masking/DPF/seed2": 14.073148764367097, "recognised/masking/DPF/seed2": 0.9490000605583191}
+{"step": 64, "t": 303.885, "distance/masking/DPF/seed0": 8.326392533608773, "recognised/masking/DPF/seed0": 0.9650000333786011}
+{"step": 64, "t": 322.035, "distance/masking/DPF/seed1": 8.302362836661676, "recognised/masking/DPF/seed1": 0.9630000591278076}
+{"step": 64, "t": 340.178, "distance/masking/DPF/seed2": 8.141384648981767, "recognised/masking/DPF/seed2": 0.9440000653266907}
+{"step": 8, "t": 342.631, "distance/masking/DCRS/seed0": 55.95940279926488, "recognised/masking/DCRS/seed0": 0.8870000243186951}
+{"step": 8, "t": 345.085, "distance/masking/DCRS/seed1": 51.67095362920143, "recognised/masking/DCRS/seed1": 0.8980000615119934}
+{"step": 8, "t": 347.539, "distance/masking/DCRS/seed2": 50.77570680237276, "recognised/masking/DCRS/seed2": 0.89000004529953}
+{"step": 16, "t": 352.387, "distance/masking/DCRS/seed0": 18.527698633598796, "recognised/masking/DCRS/seed0": 0.9500000476837158}
+{"step": 16, "t": 357.217, "distance/masking/DCRS/seed1": 21.25411554604858, "recognised/masking/DCRS/seed1": 0.9360000491142273}
+{"step": 16, "t": 362.051, "distance/masking/DCRS/seed2": 18.9299720915499, "recognised/masking/DCRS/seed2": 0.9430000185966492}
+{"step": 32, "t": 371.677, "distance/masking/DCRS/seed0": 9.032371569123928, "recognised/masking/DCRS/seed0": 0.9570000171661377}
+{"step": 32, "t": 381.301, "distance/masking/DCRS/seed1": 8.763504511814858, "recognised/masking/DCRS/seed1": 0.9660000205039978}
+{"step": 32, "t": 390.907, "distance/masking/DCRS/seed2": 8.728443131844646, "recognised/masking/DCRS/seed2": 0.9620000720024109}
+{"step": 64, "t": 410.132, "distance/masking/DCRS/seed0": 6.167409801008583, "recognised/masking/DCRS/seed0": 0.9700000286102295}
+{"step": 64, "t": 429.385, "distance/masking/DCRS/seed1": 6.012708665771891, "recognised/masking/DCRS/seed1": 0.9640000462532043}
+{"step": 64, "t": 448.624, "distance/masking/DCRS/seed2": 5.26179358262562, "recognised/masking/DCRS/seed2": 0.9670000672340393}
+{"step": 0, "t": 457.694, "dose/masking/good/seed0": 12.11454283451617}
+{"step": 0, "t": 466.754, "dose/masking/good/seed1": 14.328746016434028}
+{"step": 0, "t": 475.834, "dose/masking/good/seed2": 14.073148764367097}
+{"step": 25, "t": 484.894, "dose/masking/good/seed0": 12.11454283451617}
+{"step": 25, "t": 493.969, "dose/masking/good/seed1": 14.328746016434028}
+{"step": 25, "t": 503.046, "dose/masking/good/seed2": 14.073148764367097}
+{"step": 50, "t": 512.111, "dose/masking/good/seed0": 12.11454283451617}
+{"step": 50, "t": 521.172, "dose/masking/good/seed1": 14.328746016434028}
+{"step": 50, "t": 530.231, "dose/masking/good/seed2": 14.073148764367097}
+{"step": 100, "t": 539.293, "dose/masking/good/seed0": 12.11454283451617}
+{"step": 100, "t": 548.352, "dose/masking/good/seed1": 14.328746016434028}
+{"step": 100, "t": 557.419, "dose/masking/good/seed2": 14.073148764367097}
+{"step": 200, "t": 566.49, "dose/masking/good/seed0": 12.11454283451617}
+{"step": 200, "t": 575.559, "dose/masking/good/seed1": 14.328746016434028}
+{"step": 200, "t": 584.62, "dose/masking/good/seed2": 14.073148764367097}
+{"step": 400, "t": 593.681, "dose/masking/good/seed0": 12.11454283451617}
+{"step": 400, "t": 602.741, "dose/masking/good/seed1": 14.328746016434028}
+{"step": 400, "t": 611.801, "dose/masking/good/seed2": 14.073148764367097}
+{"step": 32, "t": 621.394, "dose_dcrs/masking/good/seed0": 9.032371569123928}
+{"step": 32, "t": 630.999, "dose_dcrs/masking/good/seed1": 8.763504511814858}
+{"step": 32, "t": 640.604, "dose_dcrs/masking/good/seed2": 8.728443131844646}
+{"step": 0, "t": 649.664, "dose/masking/weak/seed0": 110.25320781084322}
+{"step": 0, "t": 658.717, "dose/masking/weak/seed1": 112.14595383649538}
+{"step": 0, "t": 667.77, "dose/masking/weak/seed2": 112.25941812885236}
+{"step": 25, "t": 676.78, "dose/masking/weak/seed0": 110.25320781084322}
+{"step": 25, "t": 685.785, "dose/masking/weak/seed1": 112.14595383649538}
+{"step": 25, "t": 694.779, "dose/masking/weak/seed2": 112.25941812885236}
+{"step": 50, "t": 703.74, "dose/masking/weak/seed0": 110.25320781084322}
+{"step": 50, "t": 712.724, "dose/masking/weak/seed1": 112.14595383649538}
+{"step": 50, "t": 721.726, "dose/masking/weak/seed2": 112.25941812885236}
+{"step": 100, "t": 730.786, "dose/masking/weak/seed0": 110.25320781084322}
+{"step": 100, "t": 739.842, "dose/masking/weak/seed1": 112.14595383649538}
+{"step": 100, "t": 748.907, "dose/masking/weak/seed2": 112.25941812885236}
+{"step": 200, "t": 757.964, "dose/masking/weak/seed0": 110.25320781084322}
+{"step": 200, "t": 767.043, "dose/masking/weak/seed1": 112.14595383649538}
+{"step": 200, "t": 776.113, "dose/masking/weak/seed2": 112.25941812885236}
+{"step": 400, "t": 785.179, "dose/masking/weak/seed0": 110.25320781084322}
+{"step": 400, "t": 794.236, "dose/masking/weak/seed1": 112.14595383649538}
+{"step": 400, "t": 803.299, "dose/masking/weak/seed2": 112.25941812885236}
+{"step": 32, "t": 812.886, "dose_dcrs/masking/weak/seed0": 93.89345178892299}
+{"step": 32, "t": 822.475, "dose_dcrs/masking/weak/seed1": 91.97457504311268}
+{"step": 32, "t": 832.076, "dose_dcrs/masking/weak/seed2": 89.89785120479307}

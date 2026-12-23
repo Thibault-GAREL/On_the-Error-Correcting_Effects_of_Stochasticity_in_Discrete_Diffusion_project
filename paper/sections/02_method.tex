@@ -1,0 +1,102 @@
+\partof{paper}
+\section{Problem definition, methods and theory}\label{sec:method}
+
+\subsection{Task: sampling with two errors}
+
+Generation simulates the time reversal of the forward chain, from $t=1$ to $t=0$.
+Its rates are $\Rh_t(x,y)=\frac{p_t(y)}{p_t(x)}R_t(y,x)$.
+The ratio $p_t(y)/p_t(x)$, the discrete score, is unknown.
+It is recovered from a learned denoiser $p^\theta_{0|t}\approx p_{0|t}$, trained with the cross-entropy $-\mathbb{E}\log p^\theta_{0|t}(x_0\mid x_t)$, through
+\begin{equation}\label{eq:score}
+\frac{p_t(y)}{p_t(x)}=\sum_{x_0}\frac{q_{t|0}(y\mid x_0)}{q_{t|0}(x\mid x_0)}\,p_{0|t}(x_0\mid x).
+\end{equation}
+Two errors then appear (Figure~\ref{fig:errors}).
+The \textbf{discretization error} comes from finite time steps.
+An Euler step with rate $R$ costs $O(\Delta t^2\|R\|^2)$, so more random jumps mean more error, and this error dominates with few network calls (NFE, number of function evaluations).
+The \textbf{model error} comes from $p^\theta_{0|t}\neq p_{0|t}$.
+It dominates with many calls, and there randomness helps, because old errors fade.
+The task is to choose how much randomness to keep for a given budget of calls, \emph{without retraining}.
+
+\sidefig{two_errors}{0.5}{\textbf{Discrete diffusion and its two errors} (slide 9, a sketch of the idea, not real data). The nearly deterministic sampler (DPF, orange) is fast but stops improving. The random one ($\tau$-leaping, blue) is slow but ends lower.}{fig:errors}
+
+\subsection{Methods: three ways to generate}
+
+\textbf{$\tau$-leaping}~\cite{campbell2022continuous} uses the full reverse rate $\Rh_t$ over each step, with Poisson numbers of jumps on ordered states.
+\textbf{DPF} (discrete probability flow~\cite{zhang2023dpf}) keeps only the net flow between two states, and still preserves the marginals $p_t$:
+\begin{equation}\label{eq:dpf}
+\Rh^{\DPF}_t(x,y)=\big(\Rh_t(x,y)-R_t(x,y)\big)_+,\qquad
+\Rh^{\nu}_t=\Rh^{\DPF}_t+\nu_t\,\Rh^{\mathrm{DB}}_t .
+\end{equation}
+Any rate in detailed balance, $p_t(x)\Rh^{\mathrm{DB}}_t(x,y)=p_t(y)\Rh^{\mathrm{DB}}_t(y,x)$, can be added back with a dose $\nu_t\geq0$.
+In our code $\Rh^{\mathrm{DB}}_t(x,y)=\min\big(\Rh_t(x,y),R_t(x,y)\big)$, so that $\nu=0$ is DPF and $\nu=1$ gives back $\Rh_t$, that is $\tau$-leaping.
+
+\textbf{A worked example} (Figure~\ref{fig:redundant}).
+Take two states $A$ and $B$. $A$ sends 5 units of mass to $B$, and $B$ sends 3 back.
+Only 2 units really move, the other 3 just swap places: these are the \emph{redundant transitions}.
+DPF keeps only the 2, which is faster and gives the same totals.
+Now assume the model made a mistake and put too much mass in $A$.
+With the swaps, what $A$ sends grows with its mass while what it receives does not, so the excess flows away.
+Without them, nothing pushes the excess back, and the mistake stays.
+
+\sidefig{redundant_transitions}{0.52}{\textbf{Redundant transitions} (slide 10, left: Figure~1a of~\cite{yuan2026error}). The stochastic kernel (blue) moves mass both ways between every pair of states. DPF (orange) removes the mutual part and keeps only the net flow.}{fig:redundant}
+
+\textbf{DCRS} (Discrete Churn and Restart Sampling, Figure~\ref{fig:samplers}) mixes both behaviours.
+It runs fast DPF steps, and injects randomness only at chosen places, with the forward kernel of Eq.~\eqref{eq:forward}.
+A \emph{restart} jumps from $t_{\min}$ back to $t_{\max}$ and costs no network call, since $q_{t_{\max}|t_{\min}}$ is known in closed form.
+A \emph{churn} pushes the state slightly forward, to $(1+\gamma)t$ with $\gamma\approx10^{-3}$, before each step inside the window.
+The restart corrects errors globally, the churn locally, and the idea comes from continuous diffusion (the churn of EDM~\cite{karras2022edm} and Restart sampling~\cite{xu2023restart}).
+
+\begin{figure}[!htb]
+\begin{minipage}[c]{0.56\textwidth}\includegraphics[width=\linewidth]{samplers}\end{minipage}\hfill
+\begin{minipage}[c]{0.415\textwidth}
+\begin{keybox}[paper]
+\small\textbf{Algorithm 1: DCRS} (simplified from~\cite{yuan2026error})\\[1pt]
+\textbf{in:} denoiser $p^\theta_{0|t}$, window $[t_{\min},t_{\max}]$, $n_r$ restarts, churn $\gamma$.
+\begin{enumerate}[leftmargin=1.4em]
+\item $\bx_1\sim\prod_\ell\Cat(\pi^\ell)$, then DPF steps from $1$ to $t_{\min}$.
+\item Repeat $n_r$ times:
+  $\bx_{t_{\max}}\sim q_{t_{\max}|t_{\min}}(\cdot\mid\bx_{t_{\min}})$ (free), then for each step $s\to s'$ of the window: $\bx\sim q_{(1+\gamma)s|s}(\cdot\mid\bx)$ and one DPF step $(1+\gamma)s\to s'$.
+\item DPF steps from $t_{\min}$ to $0$, then a final draw from $p^\theta_{0|t}$.
+\end{enumerate}
+\end{keybox}
+\end{minipage}
+\caption{\textbf{Three ways to generate} (slide 13, Figure~1b to 1d of~\cite{yuan2026error}). $\tau$-leaping is slow but repairs, DPF is fast but mistakes stay, DCRS goes fast, jumps back with noise and goes again. The paper simulates the DPF rates with $\tau$-leaping steps ($\nu_t=0.005$) and a second-order trapezoidal solver inside the window. Our experiment uses first-order steps everywhere.}
+\label{fig:samplers}
+\end{figure}
+
+\subsection{Theory: why randomness repairs, and what it costs}
+
+Errors are measured by how much one step shrinks a divergence.
+For a kernel $q_{t|s}$ and a perturbed law $q_s$ of the true marginal $p_s$, the data processing inequality gives $\KL(q_{t|s}q_s\|q_{t|s}p_s)\leq\KL(q_s\|p_s)$.
+The contraction coefficient is the share of the error that survives one step (smaller is better):
+\begin{equation}
+\eta_{\mathrm{KL}}(p_s,q_{t|s})=\sup_{q_s:\,\KL(q_s\|p_s)<\infty}\frac{\KL(q_{t|s}q_s\,\|\,q_{t|s}p_s)}{\KL(q_s\,\|\,p_s)} .
+\end{equation}
+
+\begin{keybox}[paper]
+\textbf{Lemma 3.1 (forward contraction).}
+For masking, $\eta_{\mathrm{KL}}(p_s,q^{M}_{t|s})=\alpha_{t|s}$.
+For uniform noise, $\eta_{\mathrm{KL}}(p_s,q^{U}_{t|s})\leq\dfrac{K\,\alpha_{t|s}^2}{(K-2)\,\alpha_{t|s}+2}$.
+Among the processes $x_t=\alpha_tx_0+(1-\alpha_t)\pi$, masking is the worst case.
+\end{keybox}
+
+\sidefig{contraction}{0.5}{\textbf{Contraction: uniform against masking} (slide 11, worst case with $\alpha_{t|s}=0.5$). Masking keeps up to 50\% of the error, uniform noise with $K=2$ values only 25\%. With $K=30{,}000$ values, like the words of a language, the uniform bound is back to 50\%. Gaussian noise also goes back and forth, but only to a nearby value: it is outside the lemma, and the paper only measures its contraction (its Appendix~B.5).}{fig:contraction}
+
+The reverse steps contract too (Lemma 3.2).
+For DPF, $\eta_{\mathrm{KL}}(p_t,q^{\DPF}_{s|t})\leq\sigma_{s|t}+(1-\sigma_{s|t})\,\eta_{\mathrm{KL}}(p_t,p_{0|t})$ with $\sigma_{s|t}:=\frac{1-\alpha_s}{1-\alpha_t}$, and in the worst case the coefficient equals $1$ for masking: a masked DPF step can keep an error forever.
+Adding randomness composes the DPF step with forward corrector kernels, which lowers the coefficient.
+The price appears when the model error enters.
+
+\begin{keybox}[paper]
+\textbf{Theorem 3.3 (contraction under model error).}
+Take steps $1=t_1>\dots>t_{N+1}=0$ and the posterior error $\epsilon_k:=\TV\big(p^\theta_{0|t_k},p_{0|t_k}\mid p^\theta_{t_k}\big)$. Then
+\begin{equation}\label{eq:thm}
+\TV(p^\theta_{t_{k+1}},p_{t_{k+1}})\leq A_k\,\TV(p^\theta_{t_k},p_{t_k})+B_k\,\epsilon_k,
+\qquad\text{so}\qquad
+\TV(p^\theta_0,p_0)\leq\sum_{k=1}^{N}\Big(\prod_{j=k+1}^{N}A_j\Big)B_k\,\epsilon_k .
+\end{equation}
+For DPF, $A_k^{\DPF}=\sigma_k+(1-\sigma_k)\,\eta_{\mathrm{TV}}(p_{0|t_k})$ and $B_k^{\DPF}=1-\sigma_k$, with $\sigma_k:=\sigma_{t_{k+1}|t_k}$.
+For the schedule $\nu_{t_k}=\frac{\alpha_{t_k}(1-\alpha_{t_{k+1}})}{\alpha_{t_{k+1}}-\alpha_{t_k}}$, $A_k^{\nu}=\alpha_{t_{k+1}}\eta_{\mathrm{TV}}(p_{0|t_k})\leq A_k^{\DPF}$ and $B_k^{\nu}=\alpha_{t_{k+1}}\geq B_k^{\DPF}$.
+\end{keybox}
+
+\sidefig{tradeoff}{0.42}{\textbf{The tradeoff} (slide 12). Read Eq.~\eqref{eq:thm} as \emph{new error $\leq A\times$ old error $+\,B\times$ model error}. More randomness lowers $A$ (old errors are forgotten) but raises $B$ (the network is asked to do more, and it is not perfect). No randomness is bad, too much is bad too: the dose must be tuned.}{fig:tradeoff}
