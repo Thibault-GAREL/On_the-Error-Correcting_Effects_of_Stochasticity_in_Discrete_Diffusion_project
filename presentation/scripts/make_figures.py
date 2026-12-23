@@ -63,7 +63,7 @@ def two_errors(path: Path) -> Path:
     s.text(461, 56, "many steps", size=18, color=GREY, anchor="middle")
     s.arrow([(60, 360), (60, 24)], color=INK, sw=2)
     s.arrow([(60, 360), (598, 360)], color=INK, sw=2)
-    s.text(60, 14, "error", size=18, color=INK, anchor="middle")
+    s.text(60, 14, "error ↓", size=18, color=INK, anchor="middle")
     s.text(330, 392, "number of steps (NFE)", size=18, color=INK, anchor="middle")
     _curve(s, "M 72,180 C 120,245 170,256 260,256 L 585,256", ORANGE, 4)
     _curve(s, "M 72,84 C 250,90 270,120 330,220 C 370,290 430,322 585,326", BLUE, 4)

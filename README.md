@@ -14,7 +14,7 @@
 
 ## 📝 Project Description
 
-In continuous diffusion, the trend is to remove randomness (DDIM, flow matching, rectified flows). In **discrete** diffusion a token cannot move a little, it jumps, and part of these jumps are back and forth moves that look useless. **[On the Error-Correcting Effects of Stochasticity in Discrete Diffusion](https://arxiv.org/abs/2605.26582)** (Yuan, Jeong and Aghazadeh, 2026) shows that these moves **repair the errors of the model**, and that the dose of randomness must be tuned. These notes follow the 10 minute talk I gave on the paper for the *Introduction to Generative Models* course (Institut Polytechnique de Paris), with my own test on MNIST, where the paper's sampler **DCRS** is the best or tied at every budget ([slides in PDF](presentation/GENAI%20-%20Error%20correction%20in%20discrete%20diffusion%20-%20v14.pdf), [5 page report](paper/main.pdf)).
+In continuous diffusion, the trend is to remove randomness (DDIM, flow matching, rectified flows). In **discrete** diffusion a token cannot move a little, it jumps, and part of these jumps are back and forth moves that look useless. **[On the Error-Correcting Effects of Stochasticity in Discrete Diffusion](https://arxiv.org/abs/2605.26582)** (Yuan, Jeong and Aghazadeh, 2026) shows that these moves **repair the errors of the model**, and that the dose of randomness must be tuned. These notes follow the 10 minute talk I gave on the paper for the *Introduction to Generative Models* course (Institut Polytechnique de Paris), with my own test on MNIST, where the paper's sampler **DCRS** is the best or tied at every budget ([slides in PDF](presentation/GENAI%20-%20Error%20correction%20in%20discrete%20diffusion%20-%20v15.pdf), [5 page report](paper/main.pdf)).
 
 ---
 
@@ -155,6 +155,8 @@ On CIFAR10, DCRS reaches an FID of 10.80 with 26 calls, against 33.66 for DPF wi
 ![My test, a small network learned to draw handwritten digits, from pure noise it is asked for a 3 with 16 calls, and tau-leaping, DPF and DCRS give three different sets of digits](assets/slides/16-my-test.png)
 
 ![How I score a 3, the Fréchet distance between generated and real digits goes from 2437 for a mess down to 8.5 for a clean 3, and real digits score 6](assets/slides/17-score.png)
+
+![Backup slide, the Fréchet distance is d squared equals the squared distance between the means of the real and generated features plus the trace of the two covariances minus twice the square root of their product, the FID uses Inception features and my score uses the features of my digit classifier](assets/slides/26-backup-score.png)
 
 ![Result 1, the 3s, with Gaussian noise and 16 calls tau-leaping draws a mess and DCRS the cleanest 3s, and with masking tau-leaping and DPF give exactly the same images](assets/slides/18-digits.png)
 

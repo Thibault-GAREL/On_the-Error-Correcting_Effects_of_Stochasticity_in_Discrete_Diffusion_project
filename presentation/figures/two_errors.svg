@@ -7,7 +7,7 @@
   <text x="461" y="56" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64748B" text-anchor="middle">many steps</text>
   <path d="M 60,360 L 60,24" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah1E293B)"/>
   <path d="M 60,360 L 598,360" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah1E293B)"/>
-  <text x="60" y="14" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1E293B" text-anchor="middle">error</text>
+  <text x="60" y="14" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1E293B" text-anchor="middle">error ↓</text>
   <text x="330" y="392" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1E293B" text-anchor="middle">number of steps (NFE)</text>
   <path d="M 72,180 C 120,245 170,256 260,256 L 585,256" fill="none" stroke="#F39100" stroke-width="4" stroke-linecap="round"/>
   <path d="M 72,84 C 250,90 270,120 330,220 C 370,290 430,322 585,326" fill="none" stroke="#1F77B4" stroke-width="4" stroke-linecap="round"/>

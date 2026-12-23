@@ -19,10 +19,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 os.chdir(ROOT)
 
-DECK = Path("presentation/GENAI - Error correction in discrete diffusion - v14.pptx")
-SLIDE_COUNT = 25
+DECK = Path("presentation/GENAI - Error correction in discrete diffusion - v15.pptx")
+SLIDE_COUNT = 26
 
-# Slide number -> file name in assets/slides/ (title, closing and GitHub slides left out)
+# Slide number -> file name in assets/slides/ (title, GitHub and closing slides left out, the backup slide 26 kept)
 NAMES = {
     2: "02-outline",
     6: "06-discrete-noise",
@@ -43,6 +43,7 @@ NAMES = {
     21: "21-limits",
     22: "22-conclusion",
     23: "23-what-it-changes",
+    26: "26-backup-score",
 }
 
 EXPORT_SIZE = (2560, 1440)  # 16:9, rendered big then downscaled for sharp text

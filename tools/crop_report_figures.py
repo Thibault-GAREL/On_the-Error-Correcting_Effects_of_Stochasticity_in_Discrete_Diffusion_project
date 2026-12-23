@@ -16,7 +16,7 @@ sys.path.insert(0, r"C:\Users\garel\.claude\skills\thibault-slides\scripts")
 from render import export_pdf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DECK = ROOT / "presentation" / "GENAI - Error correction in discrete diffusion - v14.pptx"
+DECK = ROOT / "presentation" / "GENAI - Error correction in discrete diffusion - v15.pptx"
 OUT = ROOT / "paper" / "assets"
 
 # name: (slide number, x0, y0, x1, y1)
