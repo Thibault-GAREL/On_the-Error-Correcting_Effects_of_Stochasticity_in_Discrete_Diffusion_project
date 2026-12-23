@@ -39,7 +39,7 @@ A \emph{churn} pushes the state slightly forward, to $(1+\gamma)t$ with $\gamma\
 Both ideas come from continuous diffusion (EDM~\cite{karras2022edm} and Restart sampling~\cite{xu2023restart}).
 
 \begin{figure}[!htb]
-\begin{minipage}[c]{0.56\textwidth}\includegraphics[width=\linewidth]{samplers}\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}\includegraphics[width=\linewidth]{paper_fig1bcd_samplers}\end{minipage}\hfill
 \begin{minipage}[c]{0.415\textwidth}
 \begin{keybox}[paper]
 \small\textbf{Algorithm 1: DCRS} (simplified from~\cite{yuan2026error})\\[1pt]
@@ -59,7 +59,7 @@ Both ideas come from continuous diffusion (EDM~\cite{karras2022edm} and Restart 
 \subsection{Theory: why randomness repairs, and what it costs}
 
 An error is measured by how much one step shrinks a divergence.
-For a kernel $q_{t|s}$ and a perturbed law $q_s$ of the true marginal $p_s$, data processing gives $\KL(q_{t|s}q_s\|q_{t|s}p_s)\leq\KL(q_s\|p_s)$, and the contraction coefficient is the share of the error that survives (smaller is better):
+For a kernel $q_{t|s}$ and a perturbed law $q_s$ of the true marginal $p_s$, data processing gives $\KL(q_{t|s}q_s\|q_{t|s}p_s)\leq\KL(q_s\|p_s)$, and the contraction coefficient $\eta$ is the largest share of an old error that survives one step (smaller is better):
 \begin{equation}
 \eta_{\mathrm{KL}}(p_s,q_{t|s})=\sup_{q_s:\,\KL(q_s\|p_s)<\infty}\frac{\KL(q_{t|s}q_s\,\|\,q_{t|s}p_s)}{\KL(q_s\,\|\,p_s)} .
 \end{equation}
@@ -74,7 +74,7 @@ Among the processes $x_t=\alpha_tx_0+(1-\alpha_t)\pi$, masking is the worst case
 \begin{figure}[!htb]
 \centering
 \input{figures/fig_contraction}
-\caption{\textbf{Contraction: uniform against masking} (worst case, $\alpha_{t|s}=0.5$). Masking keeps up to 50\% of the error, uniform noise with $K=2$ values only 25\%. With $K=30{,}000$ values, like the words of a language, the bound is back to 50\%. Gaussian noise is only measured by the paper (its Appendix~B.5).}
+\caption{\textbf{How much of an old error survives one noise step} (worst case $\eta$, smaller is better). It is the $A$ of Eq.~\eqref{eq:thm} (old error), not $B$. Masking and uniform: Lemma~3.1 at $\alpha_{t|s}=0.5$. With $K=30{,}000$ values, like words, uniform is back to 50\%. Gaussian: outside the lemma, only bracketed by the paper at $t=0.5$ (its Table~2).}
 \label{fig:contraction}
 \end{figure}
 

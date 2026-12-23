@@ -1,8 +1,8 @@
-"""Build the pgfplots figures of the slides: the sketches of slides 9 and 12, the results of 19 and 20.
+"""Build the pgfplots figures of the slides: sketches of slides 9 and 12, charts of slides 11, 19 and 20.
 
-presentation/figures/curves_slides.tex holds both figures, one per PDF page. This script
+presentation/figures/curves_slides.tex holds every figure, one per PDF page. This script
 compiles it and renders each page to a PNG for the deck, so the slides show the same
-curves as the report (paper/figures/fig_two_errors.tex and fig_tradeoff.tex).
+curves as the report (paper/figures/fig_tradeoff.tex and fig_contraction.tex).
 
 Usage (basic_env, which has PyMuPDF), from the project root:
     python presentation/scripts/make_curves.py
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "presentation" / "figures" / "curves_slides.tex"
 OUT = ROOT / "presentation" / "figures" / "images"
 NAMES = ["fig_two_errors_slide.png", "fig_tradeoff_slide.png", "fig_cost_slide.png",
-         "fig_dose_weak_slide.png", "fig_dose_good_slide.png"]  # in the order of the PDF pages
+         "fig_dose_weak_slide.png", "fig_dose_good_slide.png", "fig_contraction_slide.png"]  # in the order of the PDF pages
 DPI = 300
 
 

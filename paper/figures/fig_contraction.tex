@@ -1,40 +1,50 @@
-% Figure 6: share of the error left after one forward step, worst case, alpha_{t|s} = 0.5.
-% Masking: eta = alpha (Lemma 3.1). Uniform: the bound K alpha^2 / ((K - 2) alpha + 2).
+% Figure 4: the worst case share of an old error left after one noise step (eta), smaller is better.
+% Masking and uniform: computed with Lemma 3.1 at alpha_{t|s} = 0.5 (eta = alpha, and the bound
+% K alpha^2 / ((K - 2) alpha + 2) for uniform). Gaussian: measured by the paper (Appendix B.5,
+% Table 2, t = 0.5 of its own schedule): the estimate over 1,000 pairs (2.18%, a lower bound) and
+% the Dobrushin coefficient (72.43%, an upper bound).
 \pgfmathsetmacro{\alphats}{0.5}
 % the same bound divided by K, so that pgfmath stays within its range
 \pgfmathsetmacro{\etaUtwo}{100*\alphats^2/((1-2/2)*\alphats+2/2)}
 \pgfmathsetmacro{\etaUbig}{100*\alphats^2/((1-1/15000)*\alphats+1/15000)}  % 2/K = 1/15000 for K = 30,000
-\begin{minipage}[c]{0.56\linewidth}\centering
+\begin{minipage}[c]{0.6\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[paperplot, width=\linewidth, height=3.2cm, ybar, bar width=20pt, ymin=0, ymax=62,
-  symbolic x coords={M, U2, U30k}, xtick={M, U2, U30k}, enlarge x limits=0.25,
-  xticklabels={masking, {uniform, $K=2$}, {uniform, $K=30{,}000$}},
-  xticklabel style={align=center, text width=2cm},
-  ylabel={error left, $\eta_{\mathrm{KL}}$ (\%) $\downarrow$},
-  nodes near coords={\pgfmathprintnumber[fixed, precision=0]{\pgfplotspointmeta}\%},
-  every node near coord/.append style={font=\scriptsize}]
+\begin{axis}[paperplot, width=\linewidth, height=2.8cm, ybar, /pgf/bar width=18pt, /pgf/bar shift=0pt,
+  ymin=0, ymax=80, clip=false,
+  symbolic x coords={M, U2, U30k, G}, xtick={M, U2, U30k, G}, enlarge x limits=0.16,
+  xticklabels={masking, {uniform\\$K=2$}, {uniform\\$K=30{,}000$}, {Gaussian\\2\% to 72\%}},
+  xticklabel style={align=center, font=\scriptsize},
+  ylabel={max error left, $\eta_{\mathrm{KL}}$ (\%) $\downarrow$}, ylabel style={font=\scriptsize}]
   \addplot[fill=realc, draw=none] coordinates {(M,50)};
   \addplot[fill=tauc, draw=none] coordinates {(U2,\etaUtwo) (U30k,\etaUbig)};
+  \addplot[draw=none, fill=none] coordinates {(G,0)};  % puts G on the axis
+  \node[font=\scriptsize, anchor=south] at (axis cs:M,50) {$=50\%$};
+  \node[font=\scriptsize, anchor=south] at (axis cs:U2,\etaUtwo) {$\leq25\%$};
+  \node[font=\scriptsize, anchor=south] at (axis cs:U30k,\etaUbig) {$\leq50\%$};
+  % Gaussian: only a range is known, between the two measured bounds
+  \fill[dcrsc!22] ([xshift=-9pt]axis cs:G,2.18) rectangle ([xshift=9pt]axis cs:G,72.43);
+  \draw[dcrsc, line width=0.9pt] ([xshift=-9pt]axis cs:G,2.18) -- ([xshift=9pt]axis cs:G,2.18);
+  \draw[dcrsc, line width=0.9pt] ([xshift=-9pt]axis cs:G,72.43) -- ([xshift=9pt]axis cs:G,72.43);
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{minipage}[c]{0.38\linewidth}\centering
 \begin{tikzpicture}[font=\scriptsize,
   st/.style={circle, draw=ink, line width=0.6pt, minimum size=17pt, inner sep=0pt},
-  row/.style={anchor=west, text width=2.3cm}]
+  row/.style={anchor=west, text width=2.1cm}]
   % masking: one way only
-  \node[st] (a1) at (0,0) {127}; \node[st] (b1) at (1.6,0) {[M]};
+  \node[st] (a1) at (0,0) {127}; \node[st] (b1) at (1.4,0) {[M]};
   \draw[-{Latex[length=4pt]}, realc, line width=1pt] (a1) -- (b1);
-  \node[row] at (2.05,0) {\textbf{masking}: one way, no swap};
+  \node[row] at (1.8,0) {\textbf{masking}: one way, no swap};
   % uniform: both ways, to any value
-  \node[st] (a2) at (0,-0.85) {127}; \node[st] (b2) at (1.6,-0.85) {12};
+  \node[st] (a2) at (0,-0.85) {127}; \node[st] (b2) at (1.4,-0.85) {12};
   \draw[-{Latex[length=4pt]}, tauc, line width=1pt] ([yshift=2pt]a2.east) -- ([yshift=2pt]b2.west);
   \draw[-{Latex[length=4pt]}, tauc, line width=1pt] ([yshift=-2pt]b2.west) -- ([yshift=-2pt]a2.east);
-  \node[row] at (2.05,-0.85) {\textbf{uniform}: both ways, to any value};
+  \node[row] at (1.8,-0.85) {\textbf{uniform}: both ways, to any value};
   % Gaussian: both ways, to a nearby value
-  \node[st] (a3) at (0,-1.7) {127}; \node[st] (b3) at (1.6,-1.7) {128};
+  \node[st] (a3) at (0,-1.7) {127}; \node[st] (b3) at (1.4,-1.7) {128};
   \draw[-{Latex[length=4pt]}, dcrsc, line width=1pt] ([yshift=2pt]a3.east) -- ([yshift=2pt]b3.west);
   \draw[-{Latex[length=4pt]}, dcrsc, line width=1pt] ([yshift=-2pt]b3.west) -- ([yshift=-2pt]a3.east);
-  \node[row] at (2.05,-1.7) {\textbf{Gaussian}: both ways, to a nearby value (not in the lemma)};
+  \node[row] at (1.8,-1.7) {\textbf{Gaussian}: both ways, to a nearby value};
 \end{tikzpicture}
 \end{minipage}

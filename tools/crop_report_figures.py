@@ -16,16 +16,15 @@ sys.path.insert(0, r"C:\Users\garel\.claude\skills\thibault-slides\scripts")
 from render import export_pdf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DECK = ROOT / "presentation" / "GENAI - Error correction in discrete diffusion - v17.pptx"
+DECK = ROOT / "presentation" / "GENAI - Error correction in discrete diffusion - v18.pptx"
 OUT = ROOT / "paper" / "assets"
 
-# name: (slide number, x0, y0, x1, y1). Figures 2, 4, 5, 6, 8 and 9 of the report are drawn in
-# pgfplots (paper/figures/), so they are no longer cut from the slides.
+# name: (slide number, x0, y0, x1, y1). Figures 4, 5, 6, 8 and 9 of the report are drawn in
+# pgfplots (paper/figures/), and figures 2 and 3 are taken from the paper, so they are not cut here.
 CROPS = {
     "where_is_our_paper": (7, 40, 88, 678, 356),
     "d3pm_noises": (6, 44, 90, 678, 352),
     "redundant_transitions": (10, 44, 92, 676, 350),
-    "samplers": (13, 44, 90, 676, 352),
     "paper_fid": (15, 44, 92, 676, 356),
     "my_pipeline": (16, 36, 96, 676, 316),
     "my_score": (17, 44, 148, 676, 302),

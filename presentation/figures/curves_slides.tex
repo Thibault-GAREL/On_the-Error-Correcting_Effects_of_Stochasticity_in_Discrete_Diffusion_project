@@ -1,5 +1,6 @@
-% The two sketches of the report (paper/figures/fig_two_errors.tex and fig_tradeoff.tex), redrawn
-% for the slides: wider, sans-serif like the deck, larger labels, the colours of the slides.
+% Page 1: the sketch of the two errors (slide 9). Page 2: the tradeoff of the report
+% (paper/figures/fig_tradeoff.tex), redrawn for the slides: wider, sans-serif like the deck, larger labels, the colours of the slides.
+% Page 6: the contraction of slide 11 (Lemma 3.1 and Table 2 of the paper).
 % Pages 3 to 5: the results of slides 19 and 20, drawn from paper/data/*.dat (written from MLflow
 % by tools/report_table.py), with the spread of the 3 seeds.
 % Built by presentation/scripts/make_curves.py, one PDF page per figure, then PNG for the deck.
@@ -129,5 +130,33 @@
 \end{tikzpicture}}
 \doseslide{weak}{150}
 \doseslide{good}{48}
+
+% Slide 11: the worst case share of an old error left after one noise step (eta), smaller is better.
+% Masking and uniform: Lemma 3.1 at alpha_t / alpha_s = 0.5 (eta = alpha, and the bound
+% K alpha^2 / ((K - 2) alpha + 2) for uniform). Gaussian: measured by the paper (Appendix B.5,
+% Table 2, t = 0.5): between 2.18% (worst of 1,000 random pairs) and 72.43% (Dobrushin bound).
+\begin{tikzpicture}
+\pgfmathsetmacro{\etaUtwo}{100*0.5^2/((1-2/2)*0.5+2/2)}
+\pgfmathsetmacro{\etaUbig}{100*0.5^2/((1-1/15000)*0.5+1/15000)}  % 2/K = 1/15000 for K = 30,000
+\begin{axis}[slideplot, width=14.5cm, height=9.2cm, ybar, /pgf/bar width=46pt, /pgf/bar shift=0pt,
+  ymin=0, ymax=80, ytick={0,25,50,75}, yticklabel={\pgfmathprintnumber{\tick}\%}, ymajorgrids, grid style={black!10},
+  symbolic x coords={M, U2, U30k, G}, xtick={M, U2, U30k, G}, enlarge x limits=0.15,
+  xticklabels={Masking, {Uniform\\2 values}, {Uniform\\30,000 values}, {Gaussian\\measured}},
+  xticklabel style={align=center, font=\large},
+  ylabel={max error left, $\eta$ $\downarrow$}]
+  \addplot[fill=realc, draw=none] coordinates {(M,50)};
+  \addplot[fill=tauc, draw=none] coordinates {(U2,\etaUtwo) (U30k,\etaUbig)};
+  \addplot[draw=none, fill=none] coordinates {(G,0)};  % puts G on the axis
+  \node[font=\Large, text=ink, anchor=south] at (axis cs:M,50) {50\%};
+  \node[font=\Large, text=ink, anchor=south] at (axis cs:U2,\etaUtwo) {$\leq$ 25\%};
+  \node[font=\Large, text=ink, anchor=south] at (axis cs:U30k,\etaUbig) {$\leq$ 50\%};
+  % Gaussian: only a range is known
+  \fill[dcrsc!20] ([xshift=-23pt]axis cs:G,2.18) rectangle ([xshift=23pt]axis cs:G,72.43);
+  \draw[dcrsc, line width=2pt] ([xshift=-23pt]axis cs:G,2.18) -- ([xshift=23pt]axis cs:G,2.18);
+  \draw[dcrsc, line width=2pt] ([xshift=-23pt]axis cs:G,72.43) -- ([xshift=23pt]axis cs:G,72.43);
+  \node[font=\Large, text=dcrsc, anchor=south] at (axis cs:G,72.43) {$\leq$ 72\%};
+  \node[font=\Large, text=dcrsc, anchor=south] at ([yshift=2pt]axis cs:G,2.18) {$\geq$ 2\%};
+\end{axis}
+\end{tikzpicture}
 
 \end{document}
