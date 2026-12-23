@@ -1,5 +1,7 @@
 % The two sketches of the report (paper/figures/fig_two_errors.tex and fig_tradeoff.tex), redrawn
 % for the slides: wider, sans-serif like the deck, larger labels, the colours of the slides.
+% Pages 3 to 5: the results of slides 19 and 20, drawn from paper/data/*.dat (written from MLflow
+% by tools/report_table.py), with the spread of the 3 seeds.
 % Built by presentation/scripts/make_curves.py, one PDF page per figure, then PNG for the deck.
 \documentclass[border=6pt]{standalone}
 \usepackage[T1]{fontenc}
@@ -9,12 +11,17 @@
 \sansmath
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween}
 \definecolor{ink}{HTML}{1E293B}
 \definecolor{soft}{HTML}{64748B}
 \definecolor{tauc}{HTML}{F39100}
 \definecolor{dpfc}{HTML}{1F77B4}
 \definecolor{downc}{HTML}{16A34A}
 \definecolor{upc}{HTML}{DC2626}
+\definecolor{dcrsc}{HTML}{007179}
+\definecolor{realc}{HTML}{94A3B8}
+\definecolor{bestc}{HTML}{DB2777}
+\input{../../paper/data/real}  % \realdigits, the score of real digits, written from MLflow
 \pgfplotsset{slideplot/.style={
   axis lines*=left, axis line style={soft, line width=1pt}, tick style={draw=none},
   label style={font=\Large, text=soft}, tick label style={font=\large},
@@ -56,5 +63,71 @@
   \node[font=\Large\bfseries, ink, anchor=south] at (axis cs:2.3,0.89) {sum};
 \end{axis}
 \end{tikzpicture}
+
+% Slide 19: quality against cost, mean of 3 seeds and the band of the lowest and highest seed
+\begin{tikzpicture}
+\begin{groupplot}[slideplot, group style={group size=3 by 1, horizontal sep=1.6cm, y descriptions at=edge left},
+  width=9.6cm, height=9.4cm, xmode=log, log basis x=2, ymode=log, ymin=3, ymax=4000,
+  xtick={8,16,32,64}, xticklabels={8,16,32,64}, ytick={3,10,30,100,300,1000,3000},
+  yticklabels={3,10,30,100,300,1000,3000}, ymajorgrids, grid style={black!10},
+  xlabel={network calls}, ylabel={Fréchet distance $\downarrow$ (log)},
+  title style={font=\Large\bfseries, text=ink},
+  every axis plot/.append style={line width=2.2pt, mark=*, mark size=3pt}]
+\newcommand{\costpanel}[2]{% #1 noise, #2 style of the DPF line
+  \addplot[name path=tl, draw=none, mark=none, forget plot] table[x=calls, y=tau_lo] {../../paper/data/cost_#1.dat};
+  \addplot[name path=th, draw=none, mark=none, forget plot] table[x=calls, y=tau_hi] {../../paper/data/cost_#1.dat};
+  \addplot[tauc!25, forget plot] fill between[of=tl and th];
+  \addplot[name path=dl, draw=none, mark=none, forget plot] table[x=calls, y=dpf_lo] {../../paper/data/cost_#1.dat};
+  \addplot[name path=dh, draw=none, mark=none, forget plot] table[x=calls, y=dpf_hi] {../../paper/data/cost_#1.dat};
+  \addplot[dpfc!25, forget plot] fill between[of=dl and dh];
+  \addplot[name path=cl, draw=none, mark=none, forget plot] table[x=calls, y=dcrs_lo] {../../paper/data/cost_#1.dat};
+  \addplot[name path=ch, draw=none, mark=none, forget plot] table[x=calls, y=dcrs_hi] {../../paper/data/cost_#1.dat};
+  \addplot[dcrsc!25, forget plot] fill between[of=cl and ch];
+  \addplot[tauc] table[x=calls, y=tau] {../../paper/data/cost_#1.dat};
+  \addplot[dpfc, #2] table[x=calls, y=dpf] {../../paper/data/cost_#1.dat};
+  \addplot[dcrsc] table[x=calls, y=dcrs] {../../paper/data/cost_#1.dat};
+  \addplot[realc, dashed, mark=none, line width=1.6pt, domain=8:64] {\realdigits};}
+  \nextgroupplot[title={Gaussian}, legend to name=costslide, legend columns=4,
+    legend style={font=\Large, draw=none, /tikz/every even column/.append style={column sep=22pt}}]
+  \costpanel{gaussian}{}
+  \legend{$\tau$-leaping, DPF, DCRS, real digits}
+  \nextgroupplot[title={Uniform}]
+  \costpanel{uniform}{}
+  \nextgroupplot[title={Masking ($\tau$-leaping $=$ DPF)}]
+  \costpanel{masking}{densely dashed}
+\end{groupplot}
+\node[anchor=south] at ([yshift=44pt]group c2r1.north) {\pgfplotslegendfromname{costslide}};
+\end{tikzpicture}
+
+% Slide 20: the right dose, Gaussian noise, 32 calls. One figure per network, the bar is the mean of
+% the 3 seeds and the error bar goes from the lowest to the highest seed
+\newcommand{\doseslide}[2]{% #1 = weak or good, #2 = ymax
+\begin{tikzpicture}
+\pgfplotstableread{../../paper/data/dose_gaussian.dat}\dosetable
+\begin{axis}[slideplot, width=12.8cm, height=7.4cm, ybar, /pgf/bar width=34pt, /pgf/bar shift=0pt,
+  ymin=0, ymax=#2, xtick={0,1,2,3,4}, xticklabels={0 (DPF), 0.25, 0.5, 1 ($\tau$-leap.), DCRS},
+  enlarge x limits=0.13, xlabel={dose $\nu$}, ylabel={Fréchet distance $\downarrow$}, ymajorgrids, grid style={black!10},
+  error bars/error bar style={ink, line width=1.6pt}, error bars/error mark options={ink, line width=1.6pt, mark size=5pt, rotate=90}]
+  \def\bestv{16000}
+  \foreach \row in {0,...,4} {
+    \pgfplotstablegetelem{\row}{#1}\of\dosetable
+    \pgfmathsetmacro{\m}{min(\pgfplotsretval,\bestv)}\xdef\bestv{\m}}
+  \foreach \row/\col in {0/dpfc, 1/realc, 2/realc, 3/tauc, 4/dcrsc} {
+    \pgfplotstablegetelem{\row}{#1}\of\dosetable \let\v\pgfplotsretval
+    \pgfplotstablegetelem{\row}{#1_lo}\of\dosetable \let\vlo\pgfplotsretval
+    \pgfplotstablegetelem{\row}{#1_hi}\of\dosetable \let\vhi\pgfplotsretval
+    \pgfmathsetmacro{\eplus}{\vhi-\v}\pgfmathsetmacro{\eminus}{\v-\vlo}
+    \pgfmathtruncatemacro{\isbest}{abs(\v-\bestv)<0.0001 ? 1 : 0}
+    \pgfmathprintnumberto[fixed, fixed zerofill, precision=1]{\v}{\vtext}
+    \ifnum\isbest=1 \def\lab{\noexpand\bfseries\noexpand\color{bestc}best \vtext}\else\def\lab{\vtext}\fi
+    \edef\next{\noexpand\addplot[fill=\col, draw=none, error bars/.cd, y dir=both, y explicit]
+      coordinates {(\row,\v) += (0,\eplus) -= (0,\eminus)};
+      \noexpand\node[font=\noexpand\Large, text=ink, anchor=south] at (axis cs:\row,\vhi) {\lab};}\next}
+  \addplot[realc, dashed, line width=1.6pt, sharp plot, domain=-0.5:4.5, samples=2, forget plot] {\realdigits};
+  \node[font=\large, text=soft, anchor=west] at (axis cs:4.5,\realdigits) {real digits};
+\end{axis}
+\end{tikzpicture}}
+\doseslide{weak}{150}
+\doseslide{good}{48}
 
 \end{document}

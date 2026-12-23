@@ -31,12 +31,12 @@ DOSES = (0, 0.25, 0.5, 1)  # the doses shown in the report, the supplement has 2
 
 
 def read():
-    """{metric without the seed: {step: mean over the seeds}} for each noise, and the run params."""
+    """{metric without the seed: {step: mean, lowest and highest seed}} for each noise, and the run params."""
     client = MlflowClient((ROOT / "mlruns").as_uri())
     exp = client.get_experiment_by_name("genai-discrete-diffusion")
     runs = client.search_runs([exp.experiment_id], "attributes.status = 'FINISHED'",
                               order_by=["attributes.start_time DESC"])
-    mean, params = {}, {}
+    mean, lo, hi, params = {}, {}, {}, {}
     for noise in NOISES:
         run = next(r for r in runs if r.info.run_name.startswith(f"comparison-{noise}"))
         params[noise] = run.data.params
@@ -47,7 +47,9 @@ def read():
                     per_step[key.rsplit("/", 1)[0]][point.step].append(point.value)
         for name, steps in per_step.items():
             mean[name] = {s: float(np.mean(v)) for s, v in steps.items()}
-    return mean, params
+            lo[name] = {s: float(np.min(v)) for s, v in steps.items()}
+            hi[name] = {s: float(np.max(v)) for s, v in steps.items()}
+    return mean, lo, hi, params
 
 
 def table(mean):
@@ -65,27 +67,36 @@ def table(mean):
     OUT.write_text("\n".join(lines) + "\n", encoding="utf8")
 
 
-def figures(mean, params):
+def figures(mean, lo, hi, params):
+    """Each value comes with the lowest and the highest seed (columns _lo and _hi), for the bands."""
     DATA.mkdir(parents=True, exist_ok=True)
+    short = {"tau-leaping": "tau", "DPF": "dpf", "DCRS": "dcrs"}
     for n in NOISES:
         calls = sorted(mean[f"distance/{n}/DCRS"])
-        rows = ["calls tau dpf dcrs"]
-        rows += [f"{c} " + " ".join(f"{mean[f'distance/{n}/{m}'][c]:.3f}" for m in METHODS) for c in calls]
+        rows = ["calls " + " ".join(f"{s} {s}_lo {s}_hi" for s in short.values())]
+        for c in calls:
+            cells = []
+            for m in METHODS:
+                key = f"distance/{n}/{m}"
+                cells.append(f"{mean[key][c]:.3f} {lo[key][c]:.3f} {hi[key][c]:.3f}")
+            rows.append(f"{c} " + " ".join(cells))
         (DATA / f"cost_{n}.dat").write_text("\n".join(rows) + "\n", encoding="utf8")
     calls = int(params["gaussian"]["dose_calls"])
-    rows = ["dose weak good"]
+    rows = ["dose weak weak_lo weak_hi good good_lo good_hi"]
+    def cell(key, step):
+        return f"{mean[key][step]:.3f} {lo[key][step]:.3f} {hi[key][step]:.3f}"
     for d in DOSES:
-        rows.append(f"{d:g} " + " ".join(f"{mean[f'dose/gaussian/{v}'][round(100 * d)]:.3f}" for v in ("weak", "good")))
-    rows.append("DCRS " + " ".join(f"{mean[f'dose_dcrs/gaussian/{v}'][calls]:.3f}" for v in ("weak", "good")))
+        rows.append(f"{d:g} " + " ".join(cell(f"dose/gaussian/{v}", round(100 * d)) for v in ("weak", "good")))
+    rows.append("DCRS " + " ".join(cell(f"dose_dcrs/gaussian/{v}", calls) for v in ("weak", "good")))
     (DATA / "dose_gaussian.dat").write_text("\n".join(rows) + "\n", encoding="utf8")
     real = float(params["gaussian"]["distance_of_real_digits"])
     (DATA / "real.tex").write_text(f"\\newcommand{{\\realdigits}}{{{real:.2f}}}\n", encoding="utf8")
 
 
 def main():
-    mean, params = read()
+    mean, lo, hi, params = read()
     table(mean)
-    figures(mean, params)
+    figures(mean, lo, hi, params)
     for f in [OUT, *sorted(DATA.iterdir())]:
         print(f"--- {f.relative_to(ROOT)}\n{f.read_text(encoding='utf8')}")
 

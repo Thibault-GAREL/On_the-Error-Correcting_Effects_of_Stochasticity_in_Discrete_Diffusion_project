@@ -14,8 +14,8 @@ For masking, randomness comes from ReMDM~\cite{wang2025remdm}, since DCRS is not
 \item \textbf{Data.} MNIST, $28\times28$, grey levels quantized to $K=16$ values ($17$ states with the mask).
 \item \textbf{Network.} One U-Net of 1.3M parameters per noise, conditioned on the time and the digit class, trained for 10,000 steps with the cross-entropy. A \emph{weak} copy is saved after 400 steps.
 \item \textbf{Noise.} The rates of Section~\ref{sec:discrete}, with a noise level $\tau_t=\tau_0(\tau_1/\tau_0)^t$ and the kernel $q_{t|0}=\exp(\tau_t Q)$, where $Q=R/\beta$.
-\item \textbf{Samplers.} $\tau$-leaping ($\nu=1$), DPF ($\nu=0$) and DCRS (DPF and one restart, 40\% of the calls in the window), with 8 to 64 network calls, restart steps included. The window is tuned on a separate seed.
-\item \textbf{Score.} A Fréchet distance between the features of a small digit classifier (99.2\% test accuracy) for 1000 generated digits and the real test digits (Figure~\ref{S-fig:score} of the supplement). It plays the role of the FID, but cannot be compared with published values. Real digits score $6.0$. Every number is a mean over 3 seeds, logged in MLflow.
+\item \textbf{Samplers.} $\tau$-leaping ($\nu=1$), DPF ($\nu=0$) and DCRS (DPF and one restart, 40\% of the calls in the window), with 8 to 64 network calls, restart steps included.
+\item \textbf{Score.} A Fréchet distance between the features of a small digit classifier (99.2\% test accuracy) for 1000 generated digits and the real test digits (Figure~\ref{S-fig:score} of the supplement). Real digits score $6.0$. Every number is a mean over 3 seeds, logged in MLflow.
 \end{itemize}
 
 \subsection{Results}
@@ -77,8 +77,7 @@ Uniform noise shows the same trend, weaker, and with masking $\nu$ changes nothi
 \textbf{The hypothesis holds, with nuances.}
 Back and forth moves do repair: with the good Gaussian network, a small dose halves the distance of DPF.
 They have a price: at 8 calls, full randomness explodes the discretization error (2437 for $\tau$-leaping against 353 for DCRS).
-The best dose depends on the network, as the two-error picture suggests (Figure~\ref{fig:errors}): when the model error is large, the contraction is worth its cost.
-Eq.~\eqref{eq:thm} is linear in the $\epsilon_k$, so it does not predict this shift by itself.
+The best dose depends on the network, as the two-error picture suggests (Figure~\ref{fig:errors}): when the model error is large, the contraction is worth its cost (Eq.~\eqref{eq:thm} alone, linear in the $\epsilon_k$, does not predict this shift).
 With masking there is no redundant flow, so $\nu$ is useless, as Lemmas 3.1 and 3.2 predict.
 Yet DCRS still helps (52.8 against 159 at 8 calls): its restart masks pixels again and lets the network redraw them, the only way to undo a revealed error.
 
@@ -90,4 +89,4 @@ The restart window was tuned on a small grid, and a fixed dose $\nu=0.25$ beats 
 \textbf{Conclusion.}
 Randomness is a tool to dose: it repairs because the sampler forgets its old errors, it costs because the network adds new ones, and DCRS puts one dose at one place with a restart.
 For generative models, it becomes a knob to tune, like the learning rate, for the same quality with fewer network calls.
-The code, the notebook that recomputes every number from MLflow, the slides and the supplement are \href{https://github.com/Thibault-GAREL/On_the-Error-Correcting_Effects_of_Stochasticity_in_Discrete_Diffusion_project}{on GitHub}.
+Code, notebook, slides and supplement are \href{https://github.com/Thibault-GAREL/On_the-Error-Correcting_Effects_of_Stochasticity_in_Discrete_Diffusion_project}{on GitHub}.

@@ -1,4 +1,4 @@
-"""Build the two pgfplots sketches of the slides (slide 9 two errors, slide 12 tradeoff).
+"""Build the pgfplots figures of the slides: the sketches of slides 9 and 12, the results of 19 and 20.
 
 presentation/figures/curves_slides.tex holds both figures, one per PDF page. This script
 compiles it and renders each page to a PNG for the deck, so the slides show the same
@@ -17,14 +17,17 @@ import fitz  # PyMuPDF
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "presentation" / "figures" / "curves_slides.tex"
 OUT = ROOT / "presentation" / "figures" / "images"
-NAMES = ["fig_two_errors_slide.png", "fig_tradeoff_slide.png"]  # in the order of the PDF pages
+NAMES = ["fig_two_errors_slide.png", "fig_tradeoff_slide.png", "fig_cost_slide.png",
+         "fig_dose_weak_slide.png", "fig_dose_good_slide.png"]  # in the order of the PDF pages
 DPI = 300
 
 
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
+        # run from the figure folder, so that the relative paths to paper/data/ resolve
         subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
-                        f"-output-directory={tmp}", str(SOURCE)], check=True, stdout=subprocess.DEVNULL)
+                        f"-output-directory={tmp}", SOURCE.name], check=True, stdout=subprocess.DEVNULL,
+                       cwd=SOURCE.parent)
         pdf = Path(tmp) / (SOURCE.stem + ".pdf")
         with fitz.open(pdf) as doc:
             assert doc.page_count == len(NAMES), f"{doc.page_count} pages, expected {len(NAMES)}"

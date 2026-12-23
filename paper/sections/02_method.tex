@@ -15,7 +15,7 @@ The \textbf{model error} comes from $p^\theta_{0|t}\neq p_{0|t}$.
 It dominates with many calls, and there randomness helps, because old errors fade.
 The task is to choose how much randomness to keep for a given budget, \emph{without retraining}.
 
-\sidetikz{fig_two_errors}{0.5}{\textbf{Discrete diffusion and its two errors} (a sketch of the idea, not real data). The nearly deterministic sampler (DPF, blue) is fast but stops improving. The random one ($\tau$-leaping, orange) is slow but ends lower.}{fig:errors}
+\sidefig{paper_fig1e_fid}{0.58}{\textbf{The two errors} (Figure~1e of~\cite{yuan2026error}, FID $\downarrow$ against network calls). DPF (orange) starts well but stops improving, $\tau$-leaping (blue) starts badly but ends lowest, DCRS (green) takes the best of both.}{fig:errors}
 
 \subsection{Methods: three ways to generate}
 
