@@ -1,6 +1,6 @@
 % Shared preamble of the report (main.tex) and of its supplement (supplement.tex).
-% --- layout --------------------------------------------------------------------------
-\usepackage[a4paper,left=1.6cm,right=1.6cm,top=1.2cm,bottom=1.5cm]{geometry}
+% Layout, fonts and section titles come from the arXiv preprint style (arxiv.sty, bundled).
+\usepackage{arxiv}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath}
@@ -11,64 +11,79 @@
 \usepackage{booktabs}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[most]{tcolorbox}
-\usepackage{titlesec}
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage{float}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr-hyper}  % references between the report and its supplement, before hyperref
 \usepackage[hidelinks]{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta,positioning}
 
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+% Compact title block: the arXiv look (small caps title between two rules), with far less
+% vertical space, and the author, course, date and ORCID on two lines.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth \linewidth\hsize \centering
+    \hrule height 1.5\p@ \vskip 0.09in
+    {\Large\sc \@title\par}
+    \vskip 0.07in \hrule height 1.5\p@ \vskip 0.07in
+    {\small\textsc{\undertitle}\par}
+    \vskip 0.06in
+    {\normalsize\@author\par}
+    \vskip 0.12in}}
+\makeatother
+
 \setlist{nosep,leftmargin=1.2em}
 \graphicspath{{assets/}}
-
-% --- the colours of the five parts of the talk ----------------------------------------
-\definecolor{intro}{HTML}{007179}
-\definecolor{paper}{HTML}{F39100}
-\definecolor{results}{HTML}{0CA8C0}
-\definecolor{mine}{HTML}{E0359E}
-\definecolor{takeaway}{HTML}{02A02A}
-\definecolor{ink}{HTML}{1E293B}
-\definecolor{soft}{HTML}{64748B}
-\colorlet{part}{intro}
-
-\titleformat{\section}{\large\sffamily\bfseries\color{part}}{\thesection}{0.5em}{}
-\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{part}}{\thesubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{7pt}{2pt}
-\titlespacing*{\subsection}{0pt}{5pt}{1pt}
-\newcommand{\partof}[1]{\colorlet{part}{#1}}
-
-\captionsetup{font=small,labelfont={bf,sf},skip=3pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
-\setlength{\abovedisplayskip}{3pt}
-\setlength{\belowdisplayskip}{3pt}
-\setlength{\abovedisplayshortskip}{2pt}
-\setlength{\belowdisplayshortskip}{2pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
 
 % Many figures per page, so that each one stays next to its text
 \setcounter{topnumber}{4}
 \setcounter{bottomnumber}{3}
 \setcounter{totalnumber}{6}
-\renewcommand{\topfraction}{0.85}
-\renewcommand{\bottomfraction}{0.6}
 \renewcommand{\textfraction}{0.08}
-\renewcommand{\floatpagefraction}{0.8}
 
-% A figure of the talk on the left, its caption on the right.
+% --- colours: the three samplers, as in the talk --------------------------------------------
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{soft}{HTML}{64748B}
+\definecolor{tauc}{HTML}{F39100}   % tau-leaping
+\definecolor{dpfc}{HTML}{1F77B4}   % DPF
+\definecolor{dcrsc}{HTML}{007179}  % DCRS
+\definecolor{realc}{HTML}{94A3B8}  % real digits, other methods
+\definecolor{worsec}{HTML}{DC2626}
+\definecolor{betterc}{HTML}{16A34A}
+
+% Common look of the plots: thin axes, small labels, reading arrows in the axis labels
+\pgfplotsset{paperplot/.style={
+  axis lines*=left, tick align=outside, tick style={soft}, axis line style={soft},
+  label style={font=\footnotesize}, tick label style={font=\scriptsize},
+  title style={font=\footnotesize\bfseries, yshift=-4pt},
+  every axis plot/.append style={line width=1pt},
+  legend style={font=\scriptsize, draw=none, fill=none}}}
+
+% A figure on the left, its caption on the right.
 % #1 file, #2 width of the figure (fraction of the text width), #3 caption, #4 label
 \newcommand{\sidefig}[4]{%
   \begin{figure}[!htb]
     \begin{minipage}[c]{#2\textwidth}\includegraphics[width=\linewidth]{#1}\end{minipage}\hfill
     \begin{minipage}[c]{\dimexpr\textwidth-#2\textwidth-0.8em\relax}\caption{#3}\label{#4}\end{minipage}
   \end{figure}}
+% The same, with a TikZ or pgfplots figure: #1 file in figures/, #2 width, #3 caption, #4 label
+\newcommand{\sidetikz}[4]{%
+  \begin{figure}[!htb]
+    \begin{minipage}[c]{#2\textwidth}\centering\input{figures/#1}\end{minipage}\hfill
+    \begin{minipage}[c]{\dimexpr\textwidth-#2\textwidth-0.8em\relax}\caption{#3}\label{#4}\end{minipage}
+  \end{figure}}
 
-% A tinted box for the key formulas
-\newtcolorbox{keybox}[1][intro]{colback=#1!6,colframe=#1!60,boxrule=0.5pt,arc=2pt,
+% A light box for the key formulas (the optional argument is kept for the older calls)
+\newtcolorbox{keybox}[1][]{colback=black!3,colframe=black!30,boxrule=0.4pt,arc=1pt,
   left=4pt,right=4pt,top=2pt,bottom=2pt}
 % The three noise cards of Figure 2, all of the same height
-\newtcolorbox{noisebox}{colback=intro!6,colframe=intro!60,boxrule=0.5pt,arc=2pt,
+\newtcolorbox{noisebox}{colback=black!3,colframe=black!30,boxrule=0.4pt,arc=1pt,
   left=4pt,right=4pt,top=2pt,bottom=2pt,equal height group=noises}
 
 % --- notation -------------------------------------------------------------------------
@@ -81,4 +96,4 @@
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\Rh}{\hat{R}}
 \newcommand{\DPF}{\mathrm{DPF}}
-
+\input{data/real}

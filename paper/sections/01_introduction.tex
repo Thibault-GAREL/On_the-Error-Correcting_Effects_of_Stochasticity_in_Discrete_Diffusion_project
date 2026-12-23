@@ -1,33 +1,29 @@
-\partof{intro}
 \section{Introduction}\label{sec:intro}
 
-\subsection{Generative models, and where the paper sits}
+\subsection{Where the paper sits}
 
-A generative model receives samples $x_0^{(1)},\dots,x_0^{(N)}\sim p_0$ of an unknown law and learns a model $p_0^\theta\approx p_0$ that can draw new ones~\cite{durmus2026lecture1,janati2026diffusion}.
-The course covers six families (Figure~\ref{fig:where}): \textbf{autoregressive} models (one piece after the other), \textbf{normalizing flows} (a chain of invertible maps), \textbf{VAEs} (compress, then rebuild), \textbf{energy-based} models (low energy means likely data), \textbf{GANs} (a generator against a discriminator) and \textbf{diffusion and flow matching} (from noise to data through many small denoising steps).
-In a continuous space, the trend of the last family is to remove randomness.
-DDIM replaces the stochastic DDPM sampler by a deterministic one ($\eta_s=\nu_{s|t}=0$ in the course), and flow matching then rectified flows follow a smooth, then straight, path~\cite{janati2026diffusion,song2021ddim}.
-The paper~\cite{yuan2026error} sits in the diffusion family, but in a \textbf{discrete} space.
-There a token cannot move a little, it jumps, and randomness can never be removed entirely.
-The paper asks whether this randomness is a problem or a chance.
-
-\sidefig{where_is_our_paper}{0.55}{\textbf{Where is our paper?} (slide 7). Our model is a \emph{discrete diffusion} model. The theory covers uniform and masking noise, tested on text with mixed results. The best results come from Gaussian noise on images, which lies outside the main theory. The paper trains nothing new, it only changes the way we generate.}{fig:where}
+A generative model learns, from samples of an unknown law $p_0$, a model $p_0^\theta\approx p_0$ that draws new ones~\cite{durmus2026lecture1,janati2026diffusion}.
+Among the six families of the course (Figure~\ref{S-fig:where} of the supplement), the paper belongs to \textbf{diffusion}, which goes from noise to data in many small denoising steps.
+In a continuous space, the trend is to remove randomness.
+DDIM replaces the stochastic DDPM sampler by a deterministic one, and flow matching follows a smooth path~\cite{janati2026diffusion,song2021ddim}.
+The paper~\cite{yuan2026error} works in a \textbf{discrete} space, where a token cannot move a little.
+It jumps, so randomness never disappears entirely.
+Is it a problem, or a chance?
 
 \subsection{Discrete diffusion with the notation of the course}\label{sec:discrete}
 
-A sequence $\bx=(x^1,\dots,x^L)$ has $L$ positions, each taking one of $K$ values written as one-hot vectors $e_k$.
-With the simplex $\Delta_K$ and $\Cat(x;\pi)=\langle x,\pi\rangle$ for $\pi\in\Delta_K$, the forward process corrupts each position independently towards a reference law $\pi^\ell$.
-Data is at $t=0$, noise at $t=1$, and the schedule decreases from $\alpha_0=1$ to $\alpha_1=0$~\cite{janati2026text}:
+A sequence $\bx=(x^1,\dots,x^L)$ has $L$ positions, each taking one of $K$ values written as one-hot vectors, and $\Cat(x;\pi)=\langle x,\pi\rangle$.
+The forward process corrupts each position independently towards a reference law $\pi^\ell$, from data at $t=0$ to noise at $t=1$, with a schedule going from $\alpha_0=1$ to $\alpha_1=0$~\cite{janati2026text}:
 \begin{keybox}
-\vspace{-8pt}
+\small\vspace{-8pt}
 \begin{equation}\label{eq:forward}
 q_{t|0}(\bx_t\mid\bx_0)=\prod_{\ell=1}^{L}\Cat\big(x_t^\ell;\ \alpha_t x_0^\ell+(1-\alpha_t)\pi^\ell\big),\qquad
 q_{t|s}(\bx_t\mid\bx_s)=\prod_{\ell=1}^{L}\Cat\big(x_t^\ell;\ \alpha_{t|s}x_s^\ell+(1-\alpha_{t|s})\pi^\ell\big),\quad \alpha_{t|s}:=\alpha_t/\alpha_s .
 \end{equation}
-In matrix form $q_{t|s}(x_t^\ell\mid x_s^\ell)=\Cat\big(x_t^\ell;\ Q_{t|s}^\top x_s^\ell\big)$ with $Q_{t|s}=\alpha_{t|s}I_K+(1-\alpha_{t|s})\one_K\pi^\top$.
-The paper uses the continuous-time view $\tfrac{d}{dt}p_t=R_t^\top p_t$ with rate matrix $R_t=\beta_t(\one_K\pi^\top-I_K)$, which gives the same kernel with $\alpha_t=\exp(-\int_0^t\beta_u\,du)$.
+In matrix form $Q_{t|s}=\alpha_{t|s}I_K+(1-\alpha_{t|s})\one_K\pi^\top$.
+The paper uses the continuous-time view $\tfrac{d}{dt}p_t=R_t^\top p_t$ with $R_t=\beta_t(\one_K\pi^\top-I_K)$, which gives the same kernel for $\alpha_t=\exp(-\int_0^t\beta_u\,du)$.
 \end{keybox}
-The three noises of the paper differ only by $\pi^\ell$, or by the matrix $Q_{t|s}$ (Figure~\ref{fig:noises}).
+The three noises differ only by $\pi^\ell$, or by $Q_{t|s}$ (Figure~\ref{fig:noises}).
 
 \begin{figure}[!htb]
 \centering
@@ -36,7 +32,6 @@ The three noises of the paper differ only by $\pi^\ell$, or by the matrix $Q_{t|
 \textbf{Uniform}\hfill\emph{jump to any value}\\[1pt]
 $\pi^\ell=\one_K/K$.\\
 A token becomes a random token, and can change again later.
-The replacement can equal the original token, so the corruption is not visible.
 \end{noisebox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.325\textwidth}
@@ -55,16 +50,11 @@ $[Q_{t|s}]_{ij}\propto\exp\!\big(\!-\tfrac{4(i-j)^2}{(K-1)^2\beta_{t|s}}\big)$ f
 It is not of the form $\alpha x+(1-\alpha)\pi$.
 \end{noisebox}
 \end{minipage}
-
-\vspace{3pt}
-\centering\includegraphics[width=0.62\textwidth]{d3pm_figure1.png}
-\caption{\textbf{The three discrete noises} (slide 6). Bottom: D3PM, Figure~1~\cite{austin2021d3pm}. Each dot sits on a grid of discrete values. Uniform noise sends it anywhere, Gaussian noise to a nearby value, absorbing noise (masking) to a mask. In our experiment, the Gaussian noise is its continuous-time version: a grey level only jumps to its neighbours, $R_t(i,i\pm1)=\beta_t$.}
+\caption{\textbf{The three discrete noises} (on a grid in Figure~\ref{S-fig:d3pm} of the supplement). In my experiment, the Gaussian noise is its continuous-time version: a grey level only jumps to its neighbours, $R_t(i,i\pm1)=\beta_t$.}
 \label{fig:noises}
 \end{figure}
 
 \subsection{The question}
 
-Random back and forth moves between two states look useless, and DPF~\cite{zhang2023dpf} removes them to sample faster.
-The paper claims the opposite: these moves \textbf{correct the errors of the model}, so we need the \textbf{right dose} of randomness.
-Section~\ref{sec:method} presents the samplers, the error-correcting mechanism and the theory behind it.
-Section~\ref{sec:exp} reports the results of the paper, then tests the claim with our own experiment, whose code and notebook reproduce every number of this report.
+Back and forth moves between two states look useless, and DPF~\cite{zhang2023dpf} removes them to sample faster.
+The paper claims the opposite: they \textbf{correct the errors of the model}, so randomness needs the \textbf{right dose}.

@@ -1,26 +1,31 @@
-\documentclass[10pt,a4paper]{article}
+\documentclass{article}
 
 \input{preamble}
+\usepackage{multicol}
+\externaldocument[S-]{supplement}  % Figure~\ref{S-fig:...} of the supplement
 
-\title{\vspace{-1.6em}\sffamily\bfseries\color{ink}On the Error-Correcting Effects of Stochasticity in Discrete Diffusion\\[2pt]
-  \large\mdseries\color{soft} Report on Yuan, Jeong and Aghazadeh (2026), with a small experiment of our own}
-\author{\normalsize Thibault GAREL\quad
-  {\small ORCID \href{https://orcid.org/0009-0007-4736-7837}{0009-0007-4736-7837}}\\
-  \small Introduction to Generative Models, Institut Polytechnique de Paris}
-\date{\small January 2027}
+\title{On the Error-Correcting Effects of Stochasticity in Discrete Diffusion}
+\renewcommand{\undertitle}{Report on Yuan, Jeong and Aghazadeh (2026), with a small experiment of my own}
+\renewcommand{\shorttitle}{Error correction in discrete diffusion}
+\author{\textbf{Thibault GAREL}\quad{\small ORCID \href{https://orcid.org/0009-0007-4736-7837}{0009-0007-4736-7837}}\\
+  {\small Introduction to Generative Models, Institut Polytechnique de Paris, January 2027}}
+\date{}
+\renewcommand{\headeright}{Course report}
 
 \begin{document}
 \maketitle
-\vspace{-2.2em}
 
 \input{sections/00_abstract}
 \input{sections/01_introduction}
 \input{sections/02_method}
 \input{sections/03_experiments}
 
+% References on two columns, to keep the report within 5 pages
+\begin{multicols}{2}
 {\footnotesize
 \bibliographystyle{unsrt}
 \setlength{\bibsep}{0pt}
 \bibliography{references}}
+\end{multicols}
 
 \end{document}

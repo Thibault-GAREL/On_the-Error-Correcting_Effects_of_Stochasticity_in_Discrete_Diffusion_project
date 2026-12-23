@@ -1,11 +1,10 @@
-\partof{mine}
 \section{Every number, with its spread}\label{sec:s-results}
 
-Table~\ref{tab:s-distance} extends Table~1 of the report to 64 network calls and adds the standard deviation over the 3 seeds.
+Table~\ref{tab:s-distance} extends Table~\ref{M-tab:mine} of the report to 64 network calls and adds the standard deviation over the 3 seeds.
 DCRS stays the best sampler, or tied, in every column.
 At 64 calls the three samplers are close, and the Gaussian column is a tie ($4.8\pm0.1$ for $\tau$-leaping against $4.8\pm0.2$ for DCRS).
 With uniform noise at 64 calls, DPF falls behind $\tau$-leaping ($6.6$ against $5.9$).
-This fits the two-error picture of the report: with many calls the model error dominates, and randomness pays off.
+This fits the two-error picture of the report (its Figure~\ref{M-fig:errors}): with many calls the model error dominates, and randomness pays off.
 
 Several scores at 64 calls are below the $6.0$ of real digits.
 This is not better than real data.
@@ -21,7 +20,7 @@ Noise & Sampler & 8 calls & 16 calls & 32 calls & 64 calls\\
 \inputrows{sections/supp_rows_distance.tex}
 \bottomrule
 \end{tabular}
-\caption{\textbf{Fréchet distance $\downarrow$} to real test digits (lower is better, real digits: $6.0$), mean $\pm$ standard deviation over 3 seeds, 1000 digits per seed (100 of each class). Best mean in bold. The columns 8 to 32 are Table~1 of the report.}
+\caption{\textbf{Fréchet distance $\downarrow$} to real test digits (lower is better, real digits: $6.0$), mean $\pm$ standard deviation over 3 seeds, 1000 digits per seed (100 of each class). Best mean in bold. The columns 8 to 32 are Table~\ref{M-tab:mine} of the report.}
 \label{tab:s-distance}
 \end{table}
 

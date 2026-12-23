@@ -1,6 +1,6 @@
 \section{The dose for the three noises}\label{sec:s-dose}
 
-The report shows the dose study for Gaussian noise only (its Figure~13).
+The report shows the dose study for Gaussian noise only (its Figure~\ref{M-fig:dose}).
 Figure~\ref{fig:s-dose} and Table~\ref{tab:s-dose} give it for the three noises, at 32 calls, with the dose $\nu$ from $0$ (DPF) to $4$.
 
 \begin{figure}[!htb]
@@ -28,6 +28,6 @@ Noise & Network & $\nu=0$ (DPF) & $0.25$ & $0.5$ & $1$ ($\tau$-leaping) & $2$ & 
 Here DCRS beats every fixed dose, for both networks.
 \textbf{Masking.} The dose changes nothing, to the last digit.
 This is what the theory predicts.
-The detailed balance term we add is $\Rh^{\mathrm{DB}}_t(x,y)=\min\big(\Rh_t(x,y),R_t(x,y)\big)$, and with masking one of the two rates is always zero: the forward chain only goes from a value to the mask, the reverse chain only from the mask to a value.
+The detailed balance term I add is $\Rh^{\mathrm{DB}}_t(x,y)=\min\big(\Rh_t(x,y),R_t(x,y)\big)$, and with masking one of the two rates is always zero: the forward chain only goes from a value to the mask, the reverse chain only from the mask to a value.
 So there is no mutual flow to add back, whatever $\nu$.
 DCRS still helps ($91.9$ and $8.8$, against $112$ and $13.5$), because its restart masks pixels again and lets the network draw them a second time.

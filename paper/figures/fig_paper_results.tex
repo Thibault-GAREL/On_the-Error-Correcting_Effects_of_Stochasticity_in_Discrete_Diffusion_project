@@ -1,0 +1,23 @@
+% Figure 10: results of the paper with about 30 network calls (Tables 1, 3, 4, 5 and 9 of arXiv:2605.26582).
+% Grey: the best other method. Colour: the method with more randomness. Shorter is better.
+% \pairbars{other name}{other value}{random name}{random value}{colour}{label of the random bar}
+\newcommand{\pairbars}[6]{%
+  \addplot[fill=realc, draw=none] coordinates {(#2,#1)};
+  \addplot[fill=#5, draw=none] coordinates {(#4,#3)};
+  \node[font=\scriptsize, anchor=west] at (axis cs:#2,#1) {#2};
+  \node[font=\scriptsize, anchor=west] at (axis cs:#4,#3) {#6};}
+\begin{tikzpicture}
+\begin{groupplot}[paperplot, group style={group size=3 by 1, horizontal sep=1.6cm},
+  width=0.34\linewidth, height=2.4cm, xbar, /pgf/bar width=9pt, /pgf/bar shift=0pt,
+  xmin=0, enlarge y limits=0.45, clip=false, yticklabel style={font=\scriptsize}, ytick style={draw=none}]
+  \nextgroupplot[title={Uniform noise, text}, xlabel={perplexity $\downarrow$}, xmax=340,
+    symbolic y coords={DCRS, D3PM}, ytick={DCRS, D3PM}]
+  \pairbars{D3PM}{208}{DCRS}{245}{worsec}{245, $+18\%$}
+  \nextgroupplot[title={Masking, text}, xlabel={perplexity $\downarrow$}, xmax=320,
+    symbolic y coords={ReMDM, MDLM}, ytick={ReMDM, MDLM}]
+  \pairbars{MDLM}{197}{ReMDM}{225}{worsec}{225, $+14\%$}
+  \nextgroupplot[title={Gaussian noise, CIFAR10}, xlabel={FID $\downarrow$}, xmax=52,
+    symbolic y coords={DCRS, DPF}, ytick={DCRS, DPF}]
+  \pairbars{DPF}{33.66}{DCRS}{10.80}{betterc}{10.8, $-68\%$}
+\end{groupplot}
+\end{tikzpicture}

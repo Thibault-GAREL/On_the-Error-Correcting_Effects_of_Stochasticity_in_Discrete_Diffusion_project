@@ -233,7 +233,7 @@ With the good Gaussian network at 32 calls, a fixed dose `ν = 0.25` beats DCRS 
 
 ## 📄 The report
 
-**The same story in 5 pages, with the maths, the setup and the numbers ([PDF](paper/main.pdf)), plus a 3 page supplement ([PDF](paper/supplement.pdf)).**
+**The same story in 5 pages, with the maths, the setup and the numbers ([PDF](paper/main.pdf)), plus a 5 page supplement ([PDF](paper/supplement.pdf)).**
 
 <p align="center">
   <img src="assets/paper/page-1.png" alt="Page 1 of the report, title, abstract, and the introduction on where the paper sits among generative models and discrete diffusion with the notation of the course" width="80%">
@@ -252,12 +252,14 @@ With the good Gaussian network at 32 calls, a fixed dose `ν = 0.25` beats DCRS 
 </details>
 
 <details>
-<summary>📎 <b>The supplement</b> (every number with its spread over the seeds, the dose for the three noises, the full setup, proof sketches)</summary>
+<summary>📎 <b>The supplement</b> (every number with its spread over the seeds, the dose for the three noises, the full setup, proof sketches, figures of the talk)</summary>
 
 <p align="center">
-  <img src="assets/paper/supplement-1.png" alt="Page 1 of the supplement, the Fréchet distance and the share of recognised digits for 8 to 64 calls with their spread, and the ten digits drawn by each sampler" width="80%">
-  <img src="assets/paper/supplement-2.png" alt="Page 2 of the supplement, the dose study for the three noises and the choice of the restart window" width="80%">
-  <img src="assets/paper/supplement-3.png" alt="Page 3 of the supplement, the hyperparameters, the training curves and the proof sketches of Lemma 3.1 and Theorem 3.3" width="80%">
+  <img src="assets/paper/supplement-1.png" alt="Page 1 of the supplement" width="80%">
+  <img src="assets/paper/supplement-2.png" alt="Page 2 of the supplement" width="80%">
+  <img src="assets/paper/supplement-3.png" alt="Page 3 of the supplement" width="80%">
+  <img src="assets/paper/supplement-4.png" alt="Page 4 of the supplement" width="80%">
+  <img src="assets/paper/supplement-5.png" alt="Page 5 of the supplement" width="80%">
 </p>
 
 </details>

@@ -1,0 +1,19 @@
+% Figure 7: the tradeoff of Theorem 3.3 read as two opposite terms. A sketch, the curves are not data.
+% A x old error falls with the dose, B x model error grows, their sum has a minimum (the right dose).
+\begin{tikzpicture}
+\begin{axis}[paperplot, width=\linewidth, height=3.1cm, xmin=0, xmax=2.6, ymin=0, ymax=1.05,
+  xtick=\empty, ytick=\empty, domain=0:2.6, samples=60, clip=false,
+  xlabel={dose of randomness $\nu$ $\rightarrow$}, ylabel={bound on the new error $\downarrow$}]
+  \addplot[dpfc, dashed] {0.8*exp(-1.2*x)};
+  \addplot[worsec, dashed] {0.15 + 0.25*x};
+  \addplot[ink] {0.8*exp(-1.2*x) + 0.15 + 0.25*x};
+  \pgfmathsetmacro{\best}{ln(0.96/0.25)/1.2}
+  \pgfmathsetmacro{\bestv}{0.8*exp(-1.2*\best) + 0.15 + 0.25*\best}
+  \draw[soft, densely dotted] (axis cs:\best,0) -- (axis cs:\best,\bestv);
+  \fill[ink] (axis cs:\best,\bestv) circle (1.5pt);
+  \node[font=\scriptsize\bfseries, ink, anchor=south] at (axis cs:\best,\bestv+0.03) {right dose};
+  \node[font=\scriptsize, dpfc, anchor=south west] at (axis cs:1.75,0.08) {$A\times$ old error};
+  \node[font=\scriptsize, worsec, anchor=north west] at (axis cs:1.75,0.55) {$B\times$ model error};
+  \node[font=\scriptsize\bfseries, ink, anchor=south] at (axis cs:2.3,0.89) {sum};
+\end{axis}
+\end{tikzpicture}

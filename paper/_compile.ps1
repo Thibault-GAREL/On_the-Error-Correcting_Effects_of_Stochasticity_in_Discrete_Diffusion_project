@@ -1,11 +1,13 @@
-# Build the report and its supplement: pdflatex, bibtex, then pdflatex twice, then the README page images.
-# The tables and figures of the supplement come from: python tools/supplement_results.py (pytorch_py310)
+# Build the report and its supplement, then the README page images.
+# They point at each other's figures (package xr), so each is built twice, after bibtex.
+# The tables and figures come from: python tools/report_table.py and tools/supplement_results.py (pytorch_py310)
 Set-Location $PSScriptRoot
+foreach ($doc in "main", "supplement") { pdflatex -interaction=nonstopmode -halt-on-error "$doc.tex" }
+bibtex main   # the supplement links to the paper, no bibliography
+foreach ($pass in 1, 2) {
+    foreach ($doc in "main", "supplement") { pdflatex -interaction=nonstopmode "$doc.tex" }
+}
 foreach ($doc in "main", "supplement") {
-    pdflatex -interaction=nonstopmode -halt-on-error "$doc.tex"
-    if ($doc -eq "main") { bibtex main }   # the supplement links to the paper, no bibliography
-    pdflatex -interaction=nonstopmode "$doc.tex"
-    pdflatex -interaction=nonstopmode "$doc.tex"
     Select-String -Path "$doc.log" -Pattern "Output written|Overfull|undefined" | ForEach-Object { "${doc}: " + $_.Line }
 }
 # Refresh the report pages shown in the README (assets/paper/page-N.png and supplement-N.png)

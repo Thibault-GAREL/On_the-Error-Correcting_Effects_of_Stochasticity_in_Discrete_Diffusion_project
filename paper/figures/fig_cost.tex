@@ -1,0 +1,29 @@
+% Figure 12: quality against cost. Mean Fréchet distance over 3 seeds, read from data/cost_<noise>.dat,
+% written from MLflow by tools/report_table.py. Dashed grey line: real digits (\realdigits).
+\begin{tikzpicture}
+\begin{groupplot}[paperplot, group style={group size=3 by 1, horizontal sep=0.55cm, y descriptions at=edge left},
+  width=0.37\linewidth, height=3.1cm, xmode=log, log basis x=2, ymode=log,
+  xtick={8,16,32,64}, xticklabels={8,16,32,64}, ymin=3, ymax=4000,
+  ytick={3,30,300,3000}, yticklabels={3,30,300,3000},
+  xlabel={network calls}, ylabel={Fréchet distance $\downarrow$},
+  every axis plot/.append style={mark=*, mark size=1.4pt}]
+  \nextgroupplot[title={Gaussian},
+    legend to name=costlegend, legend columns=4,
+    legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=10pt}}]
+  \addplot[tauc] table[x=calls, y=tau] {data/cost_gaussian.dat}; \addlegendentry{$\tau$-leaping}
+  \addplot[dpfc] table[x=calls, y=dpf] {data/cost_gaussian.dat}; \addlegendentry{DPF}
+  \addplot[dcrsc] table[x=calls, y=dcrs] {data/cost_gaussian.dat}; \addlegendentry{DCRS}
+  \addplot[realc, dashed, mark=none, domain=8:64] {\realdigits}; \addlegendentry{real digits}
+  \nextgroupplot[title={Uniform}]
+  \addplot[tauc] table[x=calls, y=tau] {data/cost_uniform.dat};
+  \addplot[dpfc] table[x=calls, y=dpf] {data/cost_uniform.dat};
+  \addplot[dcrsc] table[x=calls, y=dcrs] {data/cost_uniform.dat};
+  \addplot[realc, dashed, mark=none, domain=8:64] {\realdigits};
+  \nextgroupplot[title={Masking ($\tau$-leaping $=$ DPF)}]
+  \addplot[tauc] table[x=calls, y=tau] {data/cost_masking.dat};
+  \addplot[dpfc, densely dashed] table[x=calls, y=dpf] {data/cost_masking.dat};
+  \addplot[dcrsc] table[x=calls, y=dcrs] {data/cost_masking.dat};
+  \addplot[realc, dashed, mark=none, domain=8:64] {\realdigits};
+\end{groupplot}
+\end{tikzpicture}\\[1pt]
+\pgfplotslegendfromname{costlegend}

@@ -1,0 +1,21 @@
+% Figure 13: the right dose. Gaussian noise, 32 calls, mean Fréchet distance over 3 seeds,
+% read from data/dose_gaussian.dat (rows: dose 0, 0.25, 0.5, 1, then DCRS), written by tools/report_table.py.
+\pgfplotstableread{data/dose_gaussian.dat}\dosetable
+\newcommand{\dosebars}[1]{% #1 = weak or good: one bar per dose, in the colour of its method
+  \foreach \row/\col/\at in {0/dpfc/0, 1/realc/1, 2/realc/2, 3/tauc/3, 4/dcrsc/4} {
+    \pgfplotstablegetelem{\row}{#1}\of\dosetable
+    \edef\next{\noexpand\addplot[fill=\col, draw=none] coordinates {(\at,\pgfplotsretval)};}\next}}
+\begin{tikzpicture}
+\begin{groupplot}[paperplot, group style={group size=2 by 1, horizontal sep=1.3cm},
+  width=0.5\linewidth, height=3.0cm, ybar, /pgf/bar width=14pt, /pgf/bar shift=0pt, ymin=0,
+  xtick={0,1,2,3,4}, xticklabels={0 (DPF), 0.25, 0.5, 1 ($\tau$-leap.), DCRS},
+  xticklabel style={font=\scriptsize}, enlarge x limits=0.12,
+  xlabel={dose $\nu$}, ylabel={Fréchet distance $\downarrow$},
+  nodes near coords={\pgfmathprintnumber[fixed, fixed zerofill, precision=1]{\pgfplotspointmeta}},
+  every node near coord/.append style={font=\scriptsize}]
+  \nextgroupplot[title={weak network (400 training steps)}, ymax=150]
+  \dosebars{weak}
+  \nextgroupplot[title={good network (10,000 training steps)}, ymax=46]
+  \dosebars{good}
+\end{groupplot}
+\end{tikzpicture}
