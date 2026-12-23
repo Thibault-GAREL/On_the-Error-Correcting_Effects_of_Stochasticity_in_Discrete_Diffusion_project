@@ -79,7 +79,7 @@ Back and forth moves do repair: with the good Gaussian network, a small dose hal
 They have a price: at 8 calls, full randomness explodes the discretization error (2437 for $\tau$-leaping against 353 for DCRS).
 The best dose depends on the network, as the two-error picture suggests (Figure~\ref{fig:errors}): when the model error is large, the contraction is worth its cost (Eq.~\eqref{eq:thm} alone, linear in the $\epsilon_k$, does not predict this shift).
 With masking there is no redundant flow, so $\nu$ is useless, as Lemmas 3.1 and 3.2 predict.
-Yet DCRS still helps (52.8 against 159 at 8 calls): its restart masks pixels again and lets the network redraw them, the only way to undo a revealed error.
+Yet DCRS still helps (52.8 against 159 at 8 calls): its restart masks pixels again and redraws them, the only way to undo a revealed error.
 
 \textbf{Limits.}
 The theorem is only an upper bound, mostly in one dimension, and the Gaussian noise that works best is measured, not proved.
@@ -89,4 +89,4 @@ The restart window was tuned on a small grid, and a fixed dose $\nu=0.25$ beats 
 \textbf{Conclusion.}
 Randomness is a tool to dose: it repairs because the sampler forgets its old errors, it costs because the network adds new ones, and DCRS puts one dose at one place with a restart.
 For generative models, it becomes a knob to tune, like the learning rate, for the same quality with fewer network calls.
-Code, notebook, slides and supplement are \href{https://github.com/Thibault-GAREL/On_the-Error-Correcting_Effects_of_Stochasticity_in_Discrete_Diffusion_project}{on GitHub}.
+Code, notebook, slides and supplement are on GitHub: \url{https://github.com/Thibault-GAREL/On_the-Error-Correcting_Effects_of_Stochasticity_in_Discrete_Diffusion_project}.

@@ -1,0 +1,17 @@
+\section{Background figures from the talk}\label{sec:s-talk}
+
+These figures of the talk illustrate Sections~1 and~2 of the report. They moved here to keep the report within 5 pages.
+
+\sidefig{where_is_our_paper}{0.55}{\textbf{Where does the paper sit?} (slide 7). It studies a \emph{discrete diffusion} model. The theory covers uniform and masking noise, tested on text with mixed results. The best results come from Gaussian noise on images, which lies outside the main theory. The paper trains nothing new, it only changes the way samples are generated.}{fig:where}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=0.62\textwidth]{d3pm_figure1.png}
+\caption{\textbf{The three discrete noises on a grid} (slide 6, D3PM, Figure~1 of Austin et al., 2021). Each dot sits on a grid of discrete values. Uniform noise sends it anywhere, Gaussian noise to a nearby value, absorbing noise (masking) to a mask.}
+\label{fig:d3pm}
+\end{figure}
+
+\sidefig{redundant_transitions}{0.52}{\textbf{Redundant transitions} (slide 10, left: Figure~1a of the paper). The stochastic kernel (blue) moves mass both ways between every pair of states. DPF (orange) removes the mutual part and keeps only the net flow.}{fig:redundant}
+
+
+
+\FloatBarrier

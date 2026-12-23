@@ -74,7 +74,7 @@ Among the processes $x_t=\alpha_tx_0+(1-\alpha_t)\pi$, masking is the worst case
 \begin{figure}[!htb]
 \centering
 \input{figures/fig_contraction}
-\caption{\textbf{How much of an old error survives one noise step} (worst case $\eta$, smaller is better). It is the $A$ of Eq.~\eqref{eq:thm} (old error), not $B$. Masking and uniform: Lemma~3.1 at $\alpha_{t|s}=0.5$. With $K=30{,}000$ values, like words, uniform is back to 50\%. Gaussian: outside the lemma, only bracketed by the paper at $t=0.5$ (its Table~2).}
+\caption{\textbf{How much of an old error survives one noise step} (worst case $\eta$, smaller is better). It enters $A$ in Eq.~\eqref{eq:thm} (old error), not $B$. Masking and uniform: Lemma~3.1 at $\alpha_{t|s}=0.5$. With $K=30{,}000$ values, like words, uniform is back to 50\%. Gaussian: outside the lemma, only bracketed by the paper at $t=0.5$ (its Table~2).}
 \label{fig:contraction}
 \end{figure}
 
@@ -95,4 +95,4 @@ For DPF, $A_k^{\DPF}=\sigma_k+(1-\sigma_k)\,\eta_{\mathrm{TV}}(p_{0|t_k})$ and $
 For the schedule $\nu_{t_k}=\frac{\alpha_{t_k}(1-\alpha_{t_{k+1}})}{\alpha_{t_{k+1}}-\alpha_{t_k}}$, $A_k^{\nu}=\alpha_{t_{k+1}}\eta_{\mathrm{TV}}(p_{0|t_k})\leq A_k^{\DPF}$ and $B_k^{\nu}=\alpha_{t_{k+1}}\geq B_k^{\DPF}$.
 \end{keybox}
 
-\sidetikz{fig_tradeoff}{0.46}{\textbf{The tradeoff} (a sketch, not real data). Read Eq.~\eqref{eq:thm} as \emph{new error $\leq A\times$ old error $+\,B\times$ model error}. More randomness lowers $A$ (old errors are forgotten) but raises $B$ (the imperfect network does more work). Their sum is smallest at an intermediate dose.}{fig:tradeoff}
+\sidetikz{fig_tradeoff}{0.46}{\textbf{The tradeoff} (a sketch, not real data). Read Eq.~\eqref{eq:thm} as \emph{new error $\leq A\times$ old error $+\,B\times$ model error}. The dose $\nu$ lowers $A$ from $\sigma_k+(1-\sigma_k)\,\eta$ (DPF) to $\alpha_{t_{k+1}}\eta$: the part $\sigma_k$ that DPF leaves untouched disappears, and old errors shrink with $\eta=\eta_{\mathrm{TV}}(p_{0|t_k})$. But $B$ grows from $1-\sigma_k$ to $\alpha_{t_{k+1}}$ (the imperfect network does more work). Their sum is smallest at an intermediate dose.}{fig:tradeoff}
