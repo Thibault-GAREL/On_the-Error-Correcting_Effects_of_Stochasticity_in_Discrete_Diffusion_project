@@ -14,7 +14,7 @@
 
 ## 📝 Project Description
 
-In continuous diffusion, the trend is to remove randomness (DDIM, flow matching, rectified flows). In **discrete** diffusion a token cannot move a little, it jumps, and part of these jumps are back and forth moves that look useless. **[On the Error-Correcting Effects of Stochasticity in Discrete Diffusion](https://arxiv.org/abs/2605.26582)** (Yuan, Jeong and Aghazadeh, 2026) shows that these moves **repair the errors of the model**, and that the dose of randomness must be tuned. These notes follow the 10 minute talk I gave on the paper for the *Introduction to Generative Models* course (Institut Polytechnique de Paris), with my own test on MNIST, where the paper's sampler **DCRS** is the best or tied at every budget ([slides in PDF](presentation/GENAI%20-%20Error%20correction%20in%20discrete%20diffusion%20-%20v15.pdf), [5 page report](paper/main.pdf)).
+In continuous diffusion, the trend is to remove randomness (DDIM, flow matching, rectified flows). In **discrete** diffusion a token cannot move a little, it jumps, and part of these jumps are back and forth moves that look useless. **[On the Error-Correcting Effects of Stochasticity in Discrete Diffusion](https://arxiv.org/abs/2605.26582)** (Yuan, Jeong and Aghazadeh, 2026) shows that these moves **repair the errors of the model**, and that the dose of randomness must be tuned. These notes follow the 10 minute talk I gave on the paper for the *Introduction to Generative Models* course (Institut Polytechnique de Paris), with my own test on MNIST, where the paper's sampler **DCRS** is the best or tied at every budget ([slides in PDF](presentation/GENAI%20-%20Error%20correction%20in%20discrete%20diffusion%20-%20v16.pdf), [5 page report](paper/main.pdf)).
 
 ---
 

@@ -1,0 +1,60 @@
+% The two sketches of the report (paper/figures/fig_two_errors.tex and fig_tradeoff.tex), redrawn
+% for the slides: wider, sans-serif like the deck, larger labels, the colours of the slides.
+% Built by presentation/scripts/make_curves.py, one PDF page per figure, then PNG for the deck.
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\sansmath
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{soft}{HTML}{64748B}
+\definecolor{tauc}{HTML}{F39100}
+\definecolor{dpfc}{HTML}{1F77B4}
+\definecolor{downc}{HTML}{16A34A}
+\definecolor{upc}{HTML}{DC2626}
+\pgfplotsset{slideplot/.style={
+  axis lines*=left, axis line style={soft, line width=1pt}, tick style={draw=none},
+  label style={font=\Large, text=soft}, tick label style={font=\large},
+  every axis plot/.append style={line width=2.6pt}, clip=false}}
+\standaloneenv{tikzpicture}
+\begin{document}
+
+% Slide 9: the two errors (a sketch, not data)
+\begin{tikzpicture}
+\begin{axis}[slideplot, width=21cm, height=9cm, xmin=0, xmax=10, ymin=0, ymax=1,
+  xtick=\empty, ytick=\empty, domain=0:10, samples=100,
+  xlabel={number of network calls (NFE) $\rightarrow$}, ylabel={error $\downarrow$}]
+  \fill[black!5] (axis cs:5,0) rectangle (axis cs:10,1);
+  \node[font=\large\bfseries, soft, align=center] at (axis cs:2.5,0.93) {few calls\\[1pt]\normalsize\mdseries discretization error dominates};
+  \node[font=\large\bfseries, soft, align=center] at (axis cs:7.5,0.93) {many calls\\[1pt]\normalsize\mdseries model error dominates};
+  \addplot[tauc] {0.12 + 0.75/(1 + exp(1.4*(x - 5)))};
+  \addplot[dpfc] {0.30 + 0.55*exp(-x/0.9)};
+  \node[font=\Large\bfseries, tauc, anchor=west] at (axis cs:5.0,0.6) {$\tau$-leaping (random)};
+  \node[font=\Large\bfseries, dpfc, anchor=north] at (axis cs:2.6,0.25) {DPF (nearly deterministic)};
+\end{axis}
+\end{tikzpicture}
+
+% Slide 12: the tradeoff of Theorem 3.3 (a sketch, not data)
+\begin{tikzpicture}
+\pgfmathsetmacro{\best}{ln(0.96/0.25)/1.2}
+\pgfmathsetmacro{\bestv}{0.8*exp(-1.2*\best) + 0.15 + 0.25*\best}
+\begin{axis}[slideplot, width=21cm, height=7.2cm, xmin=0, xmax=2.6, ymin=0, ymax=1.05,
+  ytick=\empty, domain=0:2.6, samples=80,
+  xtick={0,\best,2.6}, xticklabels={almost none, the right dose, too much},
+  xticklabel style={font=\Large\bfseries},
+  xlabel={dose of randomness $\nu$ $\rightarrow$}, ylabel={new error $\downarrow$}]
+  \addplot[downc, dashed] {0.8*exp(-1.2*x)};
+  \addplot[upc, dashed] {0.15 + 0.25*x};
+  \addplot[ink, line width=3.4pt] {0.8*exp(-1.2*x) + 0.15 + 0.25*x};
+  \draw[soft, densely dotted, line width=1.2pt] (axis cs:\best,0) -- (axis cs:\best,\bestv);
+  \fill[downc] (axis cs:\best,\bestv) circle (6pt);
+  \node[font=\Large\bfseries, downc, anchor=south west] at (axis cs:1.85,0.07) {$A\times$ old error};
+  \node[font=\Large\bfseries, upc, anchor=north west] at (axis cs:1.85,0.56) {$B\times$ model error};
+  \node[font=\Large\bfseries, ink, anchor=south] at (axis cs:2.3,0.89) {sum};
+\end{axis}
+\end{tikzpicture}
+
+\end{document}
