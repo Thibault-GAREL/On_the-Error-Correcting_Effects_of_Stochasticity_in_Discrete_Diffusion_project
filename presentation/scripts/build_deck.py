@@ -195,7 +195,7 @@ notes(s, "Take two states, A and B. A sends five to B, and B sends three to A. I
       "them and keeps only the two. The totals do not change. But we lose the mixing, and with it the chance to "
       "repair a wrong token.")
 
-s = deck.content("Contraction: uniform vs masking", part=2)
+s = deck.content("Contraction: how much error is left?", part=2)
 C.note_box(s, 0.69, 1.25, 8.62, 0.52, "error after the noise  **≤  η  ×**  error before       "
            "the smaller **η**, the more the error shrinks", pal, size=13, align=PP_ALIGN.CENTER)
 C.card(s, 0.69, 1.93, 4.0, 1.36, "Uniform",
