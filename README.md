@@ -101,12 +101,12 @@ DPF keeps only the net flow, `R_DPF(x, y) = (R̂(x, y) − R(x, y))₊`, and sti
 
 **Masking never goes back and forth, so it is the worst case for forgetting an error.**
 
-![Contraction, error left after the noise, masking keeps 50 percent, uniform with 2 values keeps 25 percent, uniform with 30,000 values is back to 50 percent, and Gaussian noise only moves to a nearby value and is outside the lemma](assets/slides/11-contraction.png)
+![Contraction, the max error left after one noise step, masking keeps 50 percent, uniform with 2 values at most 25 percent, uniform with 30,000 values at most 50 percent, all computed with Lemma 3.1, and Gaussian noise, outside the lemma, is measured by the paper between 2 and 72 percent](assets/slides/11-contraction.png)
 
 <details>
 <summary>📐 <b>Lemma 3.1, the contraction coefficient</b></summary>
 
-The contraction coefficient `η_KL` is the share of the error that survives one step (smaller is better). For masking, `η = α_{t|s}`. For uniform noise, `η ≤ K α² / ((K − 2) α + 2)`. Among the processes `x_t = α x_0 + (1 − α) π`, masking is the worst case. In reverse, a masked DPF step can even keep an error forever, since its coefficient equals 1 in the worst case.
+The contraction coefficient `η_KL` is the largest share of an old error that survives one noise step (smaller is better). It is a proved formula, not a test. For masking, `η = α_{t|s}`. For uniform noise, `η ≤ K α² / ((K − 2) α + 2)`. Gaussian noise is outside the lemma, and the paper only brackets it (its Appendix B.5): between 2% (the worst of 1,000 random pairs) and 72% (the Dobrushin bound) at `t = 0.5`. Among the processes `x_t = α x_0 + (1 − α) π`, masking is the worst case. In reverse, a masked DPF step can even keep an error forever, since its coefficient equals 1 in the worst case.
 
 </details>
 
@@ -116,7 +116,7 @@ The contraction coefficient `η_KL` is the share of the error that survives one 
 
 **More randomness forgets old errors, but asks more of a network that is not perfect.**
 
-![The tradeoff, new error is at most A times old error plus B times model error, more randomness makes A go down and B go up, so the right dose sits between almost none and too much](assets/slides/12-tradeoff.png)
+![The tradeoff, new error is at most A times old error plus B times model error, with DPF A is sigma plus one minus sigma times eta and B is one minus sigma, with the dose A is alpha times eta and B is alpha, so A goes down and B goes up, and the right dose sits between almost none and too much](assets/slides/12-tradeoff.png)
 
 <details>
 <summary>📐 <b>Theorem 3.3 in one line</b></summary>
@@ -125,7 +125,7 @@ The contraction coefficient `η_KL` is the share of the error that survives one 
 TV(new) ≤ A_k · TV(old) + B_k · ε_k
 ```
 
-`ε_k` is the error of the denoiser at step `k`. With a well chosen dose `ν`, `A_k` drops below its DPF value and `B_k` rises above it. No randomness is bad, too much is bad too.
+`ε_k` is the error of the denoiser at step `k`, and `η = η_TV(p_{0|t_k})` the contraction of its step. For DPF, `A_k = σ_k + (1 − σ_k) η` and `B_k = 1 − σ_k`, where `σ_k` is the share of tokens that the step leaves as they are, so these errors stay. With the dose `ν`, `A_k = α_{t_{k+1}} η`: the `σ_k` part disappears and old errors shrink with `η`. But `B_k = α_{t_{k+1}}` is larger. No randomness is bad, too much is bad too.
 
 </details>
 
@@ -135,9 +135,9 @@ TV(new) ≤ A_k · TV(old) + B_k · ε_k
 
 **DCRS shines on images and loses on text.**
 
-![Results of the paper, with about 30 network calls DCRS is 68 percent better than DPF on CIFAR10 with Gaussian noise, but 18 percent worse than D3PM on text with uniform noise, and ReMDM is 14 percent worse than MDLM on text with masking](assets/slides/14-paper-where.png)
+![Results of the paper, with about 30 network calls DCRS is 68 percent better than DPF on CIFAR10 with Gaussian noise, but 18 percent worse than D3PM on text with uniform noise, and ReMDM is 14 percent worse than MDLM on text with masking, while on the toy data of the paper, 8 Gaussians coded as bits, randomness helps](assets/slides/14-paper-where.png)
 
-![Results on images, DCRS reaches a 3.1 times lower FID than DPF on CIFAR10 with 26 calls against 32, needs 9.5 times fewer calls than tau-leaping on CelebA, but with 512 calls tau-leaping still wins on CIFAR10](assets/slides/15-paper-how-much.png)
+![Results on images, Figure 1e of the paper, the FID against the number of network calls on CIFAR10 and CelebA for tau-leaping, DPF and DCRS](assets/slides/15-paper-how-much.png)
 
 <details>
 <summary>📄 <b>The numbers behind the bars</b></summary>

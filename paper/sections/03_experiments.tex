@@ -2,27 +2,27 @@
 
 \subsection{Methodology}
 
-\textbf{Hypothesis.} Randomness placed by DCRS improves the tradeoff between quality and network calls, mostly at small budgets.
+\textbf{Hypothesis.} Randomness placed by DCRS improves the quality per network call, mostly at small budgets.
 
 \textbf{The paper} trains nothing and reuses pretrained models.
-On images (discretized Gaussian noise, CIFAR10~\cite{campbell2022continuous} and CelebA~\cite{zhang2023dpf}), it reports the FID (lower is better) on 50K samples, with one restart in $[0.7,0.8]$.
+On images (discretized Gaussian noise, CIFAR10~\cite{campbell2022continuous} and CelebA~\cite{zhang2023dpf}), it reports the FID (Fréchet Inception Distance, lower is better) on 50K samples, with one restart in $[0.7,0.8]$.
 On text, a uniform model (UDLM, LM1B) and a masked one (MDLM, OpenWebText) are scored with the generative perplexity (lower is better).
 For masking, randomness comes from ReMDM~\cite{wang2025remdm}, since DCRS is not tested there.
 
-\textbf{My experiment} asks the same question at a small scale, with every factor under control (Figure~\ref{S-fig:pipeline} of the supplement, full setup in its Section~\ref{S-sec:s-setup}).
+\textbf{My experiment} asks the same question at a small scale, every factor under control (Figure~\ref{S-fig:pipeline}, setup in Section~\ref{S-sec:s-setup}).
 \begin{itemize}
 \item \textbf{Data.} MNIST, $28\times28$, grey levels quantized to $K=16$ values ($17$ states with the mask).
 \item \textbf{Network.} One U-Net of 1.3M parameters per noise, conditioned on the time and the digit class, trained for 10,000 steps with the cross-entropy. A \emph{weak} copy is saved after 400 steps.
 \item \textbf{Noise.} The rates of Section~\ref{sec:discrete}, with a noise level $\tau_t=\tau_0(\tau_1/\tau_0)^t$ and the kernel $q_{t|0}=\exp(\tau_t Q)$, where $Q=R/\beta$.
 \item \textbf{Samplers.} $\tau$-leaping ($\nu=1$), DPF ($\nu=0$) and DCRS (DPF and one restart, 40\% of the calls in the window), with 8 to 64 network calls, restart steps included.
-\item \textbf{Score.} A Fréchet distance between the features of a small digit classifier (99.2\% test accuracy) for 1000 generated digits and the real test digits (Figure~\ref{S-fig:score} of the supplement). Real digits score $6.0$. Every number is a mean over 3 seeds, logged in MLflow.
+\item \textbf{Score.} The FID formula, $\|\mu_r-\mu_g\|^2+\mathrm{Tr}\big(\Sigma_r+\Sigma_g-2(\Sigma_r\Sigma_g)^{1/2}\big)$, on the 64 features of a small digit classifier (99.2\% accuracy) instead of the 2048 of Inception, so it does not compare with an FID. 1000 generated digits against the test digits (Figure~\ref{S-fig:score}). Real digits score $6.0$. Every number is a mean over 3 seeds.
 \end{itemize}
 
 \subsection{Results}
 
 \textbf{The paper} (Figure~\ref{fig:paper}) is convincing on images only.
 On CelebA, DCRS with 54 calls (15.90) beats $\tau$-leaping with 512 calls (17.08), so $9.5\times$ fewer calls.
-But with 512 calls, $\tau$-leaping still wins on CIFAR10 (6.09), and on text more randomness hurts.
+$\tau$-leaping still wins on CIFAR10 with 512 calls (6.09), and on text randomness hurts.
 
 \begin{figure}[!htb]
 \centering
