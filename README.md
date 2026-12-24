@@ -7,14 +7,14 @@
 ![Contributions](https://img.shields.io/badge/contributions-welcome-orange.svg)
 
 <p align="center">
-  <img src="assets/slides/08-question.png" alt="Our question, can useless moves correct errors? Random back and forth moves between states look useless, but the paper says they correct the errors of the model, so we need the right dose" width="100%">
+  <img src="assets/slides/08-question.png" alt="The question, can useless moves correct errors? Random back and forth moves between states look useless, but the paper says they correct the errors of the model, so we need the right dose" width="100%">
 </p>
 
 ---
 
 ## 📝 Project Description
 
-In continuous diffusion, the trend is to remove randomness (DDIM, flow matching, rectified flows). In **discrete** diffusion a token cannot move a little, it jumps, and part of these jumps are back and forth moves that look useless. **[On the Error-Correcting Effects of Stochasticity in Discrete Diffusion](https://arxiv.org/abs/2605.26582)** (Yuan, Jeong and Aghazadeh, 2026) shows that these moves **repair the errors of the model**, and that the dose of randomness must be tuned. These notes follow the 10 minute talk I gave on the paper for the *Introduction to Generative Models* course (Institut Polytechnique de Paris), with my own test on MNIST, where the paper's sampler **DCRS** is the best or tied at every budget ([slides in PDF](presentation/GENAI%20-%20Error%20correction%20in%20discrete%20diffusion%20-%20v19.pdf), [5 page report](paper/main.pdf)).
+In continuous diffusion, the trend is to remove randomness (DDIM, flow matching, rectified flows). In **discrete** diffusion a token cannot move a little, it jumps, and part of these jumps are back and forth moves that look useless. **[On the Error-Correcting Effects of Stochasticity in Discrete Diffusion](https://arxiv.org/abs/2605.26582)** (Yuan, Jeong and Aghazadeh, 2026) shows that these moves **repair the errors of the model**, and that the dose of randomness must be tuned. These notes follow the 10 minute talk I gave on the paper for the *Introduction to Generative Models* course (Institut Polytechnique de Paris), with my own test on MNIST, where the paper's sampler **DCRS** is the best or tied at every budget ([slides in PDF](presentation/GENAI%20-%20Error%20correction%20in%20discrete%20diffusion%20-%20v20.pdf), [5 page report](paper/main.pdf)).
 
 ---
 
@@ -22,7 +22,7 @@ In continuous diffusion, the trend is to remove randomness (DDIM, flow matching,
 
 **A diffusion model, in a discrete space, that trains nothing new and only changes the way we generate.**
 
-![Where is our paper, among the six families of generative models it is a diffusion model, in a discrete data space, with three noises, uniform and masking tested on text with mixed results, and Gaussian tested on images with the best results](assets/slides/07-where-is-our-paper.png)
+![Where is the paper, among the six families of generative models it is a diffusion model, in a discrete data space, with three noises, uniform and masking tested on text with mixed results, and Gaussian tested on images with the best results](assets/slides/07-where-is-the-paper.png)
 
 ![Discrete noise on pixels, a data sample is corrupted three ways, uniform noise jumps to any level, Gaussian noise moves to a nearby level, absorbing noise turns pixels into a mask](assets/slides/06-discrete-noise.png)
 

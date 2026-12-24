@@ -19,14 +19,14 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 os.chdir(ROOT)
 
-DECK = Path("presentation/GENAI - Error correction in discrete diffusion - v19.pptx")
+DECK = Path("presentation/GENAI - Error correction in discrete diffusion - v20.pptx")
 SLIDE_COUNT = 26
 
 # Slide number -> file name in assets/slides/ (title, GitHub and closing slides left out, the backup slide 26 kept)
 NAMES = {
     2: "02-outline",
     6: "06-discrete-noise",
-    7: "07-where-is-our-paper",
+    7: "07-where-is-the-paper",
     8: "08-question",
     9: "09-two-errors",
     10: "10-redundant-transitions",
